@@ -1,0 +1,289 @@
+{
+    "testA" : {
+        "id"    : "testA",
+        "image" : "url('./assets/images/test/testA.png')",
+        "obj"   : ["testNPCA", "testDecoA", "testEnterA", "testStuA"]
+    },
+    "testB" : {
+        "id"    : "testB",
+        "image" : "url('./assets/images/test/testB.png')",
+        "obj"   : ["testStuB", "testExitB", "testDecoB"]
+    },
+
+
+    "testCity" : {
+        "id"    : "testCity",
+        "image" : "url('./assets/images/test/testCity.png')",
+        "obj"   : ["testCenterDoor", "testCityGate"]
+    },
+    "testCenter" : {
+        "id"    : "testCenter",
+        "image" : "url('./assets/images/test/testCenter.png')",
+        "obj"   : ["testCenterExit", "testCenterEle"]
+    },
+    "testCenterUp" : {
+        "id"    : "testCenterUp",
+        "image" : "url('./assets/images/test/testCenterUp.jpg')",
+        "obj"   : ["testCenterUpExit"]
+    },
+    "testRoute" : {
+        "id"    : "testRoute",
+        "image" : "url('./assets/images/test/testRoute.png')",
+        "obj"   : ["testRouteGate"]
+    },
+
+    "Bus" : {
+        "id"    : "Bus",
+        "image" : "url('./assets/images/transport/BusStop/Bus.jpeg')",
+        "obj"   : ["exitBus"]
+    },
+    "MRT" : {
+        "id"    : "MRT",
+        "image" : "url('./assets/images/transport/MRT/MRT.jpeg')",
+        "obj"   : ["exitMRT"]
+    },
+
+
+   "ASJC_Campus" : {
+        "id"    : "ASJC_Campus",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_Campus.jpeg')",
+        "obj"   : ["ASJC_Student1","GateDB"]
+    },
+    "ASJC_Library" : {
+        "id"    : "ASJC_Library",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_Library.jpeg')",
+        "obj"   : ["ASJC_Student4","GateDC"]
+    },
+    "ASJC_Hallway" : {
+        "id"    : "ASJC_Hallway",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_Hallway.jpeg')",
+        "obj"   : ["ASJC_Student3","GateDD"]
+    },
+    "ASJC_Classroom" : {
+        "id"    : "ASJC_Classroom",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_Classroom.jpeg')",
+        "obj"   : ["ASJC_Teacher1","ASJC_Student1","GateDE"]
+    },
+    "ASJC_ComputerLab" : {
+        "id"    : "ASJC_ComputerLab",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_ComputerLab.jpeg')",
+        "obj"   : ["ASJC_Teacher2","ASJC_Student3","GateDF"]
+    },
+    "ASJC_Canteen" : {
+        "id"    : "ASJC_Canteen",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_Canteen.jpeg')",
+        "obj"   : ["ASJC_Student1","GateDG"]
+    },
+    "ASJC_ScienceLab" : {
+        "id"    : "ASJC_ScienceLab",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_ScienceLab.jpeg')",
+        "obj"   : ["ASJC_MaleCoach","ASJC_Student2","GateDH"]
+    },
+    "ASJC_BasketBall" : {
+        "id"    : "ASJC_BasketBall",
+        "image" : "url('./assets/images/jc/AndersonJC/ASJC_BasketBall.jpeg')",
+        "obj"   : ["ASJC_FemaleCoach","ASJC_Student4","GateBedroom"]
+    },
+
+    "JPJC_Campus" : {
+    "id"    : "JPJC_Campus",
+    "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_Campus.jpeg')",
+    "obj"   : ["GateCB"]
+    },
+    "JPJC_Library" : {
+        "id"    : "JPJC_Library",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_library.jpeg')",
+        "obj"   : ["JPJC_Reception","GateCC"]
+    },
+    "JPJC_Hallway" : {
+        "id"    : "JPJC_Hallway",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_Hallway.jpeg')",
+        "obj"   : ["JPJC_Student1","GateCD"]
+    },
+    "JPJC_AcademicBlock" : {
+        "id"    : "JPJC_AcademicBlock",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_AcademicBlock.jpeg')",
+        "obj"   : ["JPJC_Reception","JPJC_Student1","GateCE"]
+    },
+    "JPJC_DramaClub" : {
+        "id"    : "JPJC_DramaClub",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_DramaClub.jpeg')",
+        "obj"   : ["JPJC_DramaT","JPJC_Student4","GateCF"]
+    },
+    "JPJC_Classroom" : {
+        "id"    : "JPJC_Classroom",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_Classroom.jpeg')",
+        "obj"   : ["JPJC_DramaT","JPJC_Student4","GateCG"]
+    },
+    "JPJC_RunningTrack" : {
+        "id"    : "JPJC_RunningTrack",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_runningtrack.jpeg')",
+        "obj"   : ["JPJC_RunCoach","JPJC_Student2","GateCH"]
+    },
+    "JPJC_Basketball" : {
+        "id"    : "JPJC_Basketball",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_Basketball.jpeg')",
+        "obj"   : ["GateBedroom"]
+    },
+    "JPJC_Lobby" : {
+        "id"    : "JPJC_Lobby",
+        "image" : "url('./assets/images/jc/JurongPioneerJC/JPJC_Lobby.jpeg')",
+        "obj"   : ["JPJC_Reception","JPJC_Student3","JPJC_LobbyExit"]
+    },
+
+    "MIJC_Campus" : {
+    "id"    : "MIJC_Campus",
+    "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Campus.jpeg')",
+    "obj"   : ["GateBB"]
+    },
+    "MIJC_Hallway" : {
+        "id"    : "MIJC_Hallway",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_hallway.jpeg')",
+        "obj"   : ["MIJC_Student1","GateBC"]
+    },
+    "MIJC_Lobby" : {
+        "id"    : "MIJC_Lobby",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Lobby.jpeg')",
+        "obj"   : ["MIJC_Reception","MIJC_Student2","GateBD"]
+    },
+    "MIJC_Building" : {
+        "id"    : "MIJC_Building",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_building.jpeg')",
+        "obj"   : ["MIJC_BuildingExit"]
+    },
+    "MIJC_Building2" : {
+        "id"    : "MIJC_Building2",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_building2.jpeg')",
+        "obj"   : ["MIJC_Building2Exit"]
+    },
+    "MIJC_Classroom" : {
+        "id"    : "MIJC_Classroom",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Classroom.jpeg')",
+        "obj"   : ["MIJC_Teacher1","MIJC_Student3","GateBE"]
+    },
+    "MIJC_Classroom2" : {
+        "id"    : "MIJC_Classroom2",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Classroom2.jpeg')",
+        "obj"   : ["MIJC_Teacher2","MIJC_Student4"]
+    },
+    "MIJC_Canteen" : {
+        "id"    : "MIJC_Canteen",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Canteen.jpeg')",
+        "obj"   : ["MIJC_Chef","MIJC_Student3", "MIJC_CanteenStudent1","GateBF"]
+    },
+    
+    "MIJC_Auditorium" : {
+        "id"    : "MIJC_Auditorium",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_auditorium.jpeg')",
+        "obj"   : ["MIJC_Principal","MIJC_Teacher2","MIJC_Student2","GateBG"]
+    },
+    "MIJC_Tennis" : {
+        "id"    : "MIJC_Tennis",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_Tennis.jpeg')",
+        "obj"   : ["MIJC_TennisCoach","MIJC_Student1","GateBH"]
+    },
+
+    "MIJC_RunningTrack" : {
+        "id"    : "MIJC_RunningTrack",
+        "image" : "url('./assets/images/jc/Millennia_InstituteJC/MIJC_runningtrack.jpeg')",
+        "obj"   : ["MIJC_RunCoach","MIJC_Student4","GateBedroom"]
+    },
+
+    "NJC_Campus" : {
+    "id"    : "NJC_Campus",
+    "image" : "url('./assets/images/jc/NationalJC/NJC_campus.jpeg')",
+    "obj"   : ["GateAB"]
+    },
+    "NJC_Hallway" : {
+        "id"    : "NJC_Hallway",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_hallway.jpeg')",
+        "obj"   : ["NJC_Student1","NJC_HallwayExit"]
+    },
+    "NJC_Classroom" : {
+        "id"    : "NJC_Classroom",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_classroom.jpeg')",
+        "obj"   : ["NJC_Teacher1","NJC_Student2","GateAC"]
+    },
+    "NJC_ScienceLab" : {
+        "id"    : "NJC_ScienceLab",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_ScienceLab.jpeg')",
+        "obj"   : ["NJC_Teacher2","NJC_Student2","GateAD"]
+    },
+    "NJC_Auditorium" : {
+        "id"    : "NJC_Auditorium",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_Auditorium.jpeg')",
+        "obj"   : ["NJC_Principal","NJC_Reception","GateAE"]
+    },
+    "NJC_canteen" : {
+        "id"    : "NJC_canteen",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_canteen.jpeg')",
+        "obj"   : ["GateAF"]
+    },
+    "NJC_MusicRoom" : {
+        "id"    : "NJC_MusicRoom",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_MusicRoom.jpeg')",
+        "obj"   : ["NJC_Music","NJC_Student4","GateAG"]
+    },
+    "NJC_Track" : {
+        "id"    : "NJC_Track",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_track.jpeg')",
+        "obj"   : ["NJC_RunCoach","NJC_Student2","GateBedroom"]
+    },
+    "NJC_Signage" : {
+        "id"    : "NJC_Signage",
+        "image" : "url('./assets/images/jc/NationalJC/NJC_signage.jpeg')",
+        "obj"   : ["NJC_Teacher2","NJC_SignageExit"]
+    },
+
+    "RIJC_Campus" : {
+    "id"    : "RIJC_Campus",
+    "image" : "url('./assets/images/jc/RIJC/RIJC_Campus.jpeg')",
+    "obj"   : ["GateB"]
+    },
+    "RIJC_Library" : {
+        "id"    : "RJC_Library",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_library.jpeg')",
+        "obj"   : ["RIJC_Principal","RIJC_Student1","GateC"]
+    },
+    "RIJC_ComputerLab" : {
+        "id"    : "RJC_ComputerLab",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_ComputerLab.jpeg')",
+        "obj"   : ["RIJC_ComputerT","RIJC_Student2","GateD"]
+    },
+    "RIJC_Canteen" : {
+        "id"    : "RJC_Canteen",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_Canteen.jpeg')",
+        "obj"   : ["RIJC_Teacher2","GateH"]
+    },
+    "RIJC_Classroom" : {
+        "id"    : "RJC_Classroom",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_classroom.jpeg')",
+        "obj"   : ["RIJC_Teacher1","RIJC_Student2","GateE"]
+    },
+    "RIJC_ScienceLab" : {
+        "id"    : "RIJC_ScienceLab",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_ScienceLab.jpeg')",
+        "obj"   : ["RIJC_ScienceT","RIJC_Student1","GateF"]
+    },
+    "RIJC_DebateHall" : {
+        "id"    : "RIJC_DebateHall",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_DebateHall.jpeg')",
+        "obj"   : ["RIJC_Student2","GateG"]
+    },
+    "RIJC_SwimmingPool" : {
+        "id"    : "RIJC_SwimmingPool",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_SwimminPool.jpeg')",
+        "obj"   : ["RIJC_SwimmingC","GateI"]
+    },
+    "RIJC_Lobby" : {
+        "id"    : "RIJC_Lobby",
+        "image" : "url('./assets/images/jc/RIJC/RIJC_lobby.jpeg')",
+        "obj"   : ["RIJC_Principal","RIJC_Student1","GateBedroom"]
+    },
+    "Bedroom" : {
+        "id"    : "Bedroom",
+        "image" : "url('./assets/images/npc/Bedroom.jpeg')",
+        "obj"   : ["Computer","GateA","GateAA","GateBA","GateCA","GateDA"]
+    }
+}
+

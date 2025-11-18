@@ -1,0 +1,57 @@
+<link rel="stylesheet" type="text/css" href="../../styles/login/login.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+
+<p id="registerChoose" style="display: none;">0</p>
+<div class="cover">
+    <div class="container">
+        <h1>JAEASY</h1>
+        <h2>Sign In</h2>
+        <form id="loginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <input type="submit" value="Login">
+        </form>
+        <p>Don't have an account? <a onclick=register() class="register-link">Register</a></p>
+    </div>
+</div>
+
+
+<script text="text/javascript" type="module">
+    import { getPlayer } from '../../services/PlayerDBService.js';
+    import { matchPassword } from '../../utils/Password.js';
+    import { setSessionCookie } from '../../services/CookieService.js';
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        findPlayer();
+    });
+
+    async function findPlayer() {
+        const player = await getPlayer(document.getElementById("username").value);
+
+        if (player["code"] == "NotFound") {
+            alert("Player does not exist");
+            return;
+        }
+
+        const found = matchPassword(player["password"], document.getElementById("password").value);
+
+        if (found) {
+            alert('Login successful');
+            setSessionCookie(document.getElementById("username").value, player["_rid"]);
+            document.getElementById("registerChoose").innerText = 2;
+        } else {
+            alert('Wrong password');
+        }
+    }
+</script>
+
+<script text="text/javascript">
+    function register() {
+        document.getElementById("registerChoose").innerText = 1;
+    }
+</script>

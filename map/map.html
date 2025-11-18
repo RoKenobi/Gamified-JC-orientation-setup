@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 0;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button.select-btn {
+            background-color: #2196F3;
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+
+        button.select-btn:hover {
+            background-color: #0b7dda;
+        }
+
+        button.disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        button.disabled:hover {
+            background-color: #cccccc;
+        }
+
+        button.add-as-waypoint {
+            background-color: #9c27b0;
+        }
+
+        button.add-as-waypoint:hover {
+            background-color: #7b1fa2;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .input-text {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #fff;
+            min-height: 50px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .loading {
+            color: #888;
+            font-style: italic;
+        }
+
+        .location-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .location-item:last-child {
+            border-bottom: none;
+        }
+
+        .location-address {
+            font-weight: bold;
+        }
+
+        .location-details {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .location-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .selected-locations {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9f7ef;
+            border-radius: 8px;
+            border: 1px solid #27ae60;
+        }
+
+        .selected-location-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #aaa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .selected-location-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .waypoint-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 3px solid #9c27b0;
+        }
+
+        .waypoint-details {
+            flex-grow: 1;
+        }
+
+        .waypoint-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .waypoint-number {
+            font-weight: bold;
+            margin-right: 8px;
+            color: #9c27b0;
+        }
+
+        .remove-waypoint {
+            background-color: #e74c3c;
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+
+        .remove-waypoint:hover {
+            background-color: #c0392b;
+        }
+
+        .move-waypoint {
+            background-color: #f39c12;
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+
+        .move-waypoint:hover {
+            background-color: #d35400;
+        }
+
+        .location-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .type-current {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .type-search {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .route-order {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .route-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #27ae60;
+        }
+
+        .route-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .route-options {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .route-segment {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border-left: 3px solid #2196F3;
+        }
+
+        .pt-details {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #e3f2fd;
+            border-radius: 4px;
+        }
+
+        .stops-list {
+            margin: 5px 0 5px 20px;
+            padding-left: 10px;
+        }
+
+        .stops-list li {
+            margin-bottom: 3px;
+        }
+
+        .leg-details {
+            margin-top: 8px;
+            padding: 5px;
+            background-color: #f0f8ff;
+            border-radius: 4px;
+            border-left: 2px solid #2196F3;
+        }
+
+        .transport-mode {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        .mode-BUS {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .mode-RAIL,
+        .mode-TRANSIT,
+        .mode-SUBWAY {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .mode-WALK {
+            background-color: #FFC107;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Location Testing Tool</h1>
+
+    <div class="container">
+        <div class="section">
+            <h2>Get Current Location (Browser)</h2>
+            <p>Get your current location coordinates using the browser's geolocation API</p>
+            <button id="getCurrentLocationBtn">Get My Current Location</button>
+            <div id="currentLocationResult" class="result">Results will appear here...</div>
+        </div>
+
+        <div class="section">
+            <h2>Search Location by Address (Server)</h2>
+            <p>Convert an address to coordinates using the server API - returns top 10 results</p>
+            <input class="input-text" type="text" id="addressInput"
+                placeholder="Enter an address or postal code (e.g., 238839 or Orchard Road)">
+            <button id="searchLocationBtn">Search Location</button>
+            <div id="searchLocationResult" class="result">Results will appear here...</div>
+        </div>
+
+        <div class="section" id="selectedLocationsSection" style="display: none;">
+            <h2>Selected Route</h2>
+            <p>Your selected route with start, waypoints, and end locations</p>
+            <div id="selectedLocations" class="selected-locations">
+                <div class="route-order">
+                    <div class="route-title">Route Order:</div>
+                    <div id="startLocation" class="selected-location-item" style="display: none;">
+                        <strong>Start:</strong> <span id="startLocationDetails"></span>
+                    </div>
+                    <div id="waypointsContainer" style="display: none;">
+                        <div id="waypointsList"></div>
+                    </div>
+                    <div id="endLocation" class="selected-location-item" style="display: none;">
+                        <strong>End:</strong> <span id="endLocationDetails"></span>
+                    </div>
+                </div>
+
+                <div class="route-options">
+                    <h3>Route Options</h3>
+                    <div>
+                        <label>Route Type:</label>
+                        <select id="routeType">
+                            <option value="walk">Walk</option>
+                            <option value="drive">Drive</option>
+                            <option value="cycle">Cycle</option>
+                            <option value="pt">Public Transport</option>
+                        </select>
+                    </div>
+
+                    <div id="ptOptions" style="display: none; margin-top: 10px;">
+                        <div>
+                            <label>Date (MM-DD-YYYY):</label>
+                            <input class="input-text" type="text" id="ptDate" placeholder="MM-DD-YYYY">
+                        </div>
+                        <div>
+                            <label>Time (HHMMSS):</label>
+                            <input class="input-text" type="text" id="ptTime" placeholder="HHMMSS">
+                        </div>
+                        <div>
+                            <label>Mode:</label>
+                            <select id="ptMode">
+                                <option value="TRANSIT">Transit</option>
+                                <option value="BUS">Bus</option>
+                                <option value="RAIL">Rail</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Max Walk Distance (meters):</label>
+                            <input type="number" id="ptMaxWalkDistance" placeholder="1000">
+                        </div>
+                        <div>
+                            <label>Number of Itineraries:</label>
+                            <input type="number" id="ptNumItineraries" placeholder="1" min="1" max="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="routeResult" style="display: none; margin-top: 15px;">
+                    <h3>Route Results</h3>
+                    <div id="routeSummary" class="route-segment"></div>
+                    <div id="routeSegments"></div>
+                </div>
+            </div>
+
+            <div class="route-actions">
+                <button id="calculateRouteBtn" disabled>Calculate Route</button>
+                <button id="clearRouteBtn">Clear Route</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+</html>

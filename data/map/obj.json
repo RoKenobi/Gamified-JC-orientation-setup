@@ -1,0 +1,996 @@
+{
+    "testenterjc" : {
+        "id"    : "testenterjc",
+        "type"  : "schoolenter",
+        "data"  : "none"
+    },
+
+    "testNPCA" : {
+        "id"    : "testNPCA",
+        "type"  : "npc",
+        "data"  : "testNPCA"
+    },
+
+    "ASJC_Teacher1" : {
+        "id"    : "ASJC_Teacher1",
+        "type"  : "npc",
+        "data"  : "ASJC_Teacher1"
+    },
+    "ASJC_Teacher2" : {
+        "id"    : "ASJC_Teacher2",
+        "type"  : "npc",
+        "data"  : "ASJC_Teacher2"
+    },
+
+    "ASJC_Student1" : {
+        "id"    : "ASJC_Student1",
+        "type"  : "npc",
+        "data"  : "ASJC_Student1"
+    },
+    "ASJC_Student2" : {
+        "id"    : "ASJC_Student2",
+        "type"  : "npc",
+        "data"  : "ASJC_Student2"
+    },
+    "ASJC_Student3" : {
+        "id"    : "ASJC_Student3",
+        "type"  : "npc",
+        "data"  : "ASJC_Student3"
+    },
+    "ASJC_Student4" : {
+        "id"    : "ASJC_Student4",
+        "type"  : "npc",
+        "data"  : "ASJC_Student4"
+    },
+
+    "ASJC_MaleCoach" : {
+        "id"    : "ASJC_MaleCoach",
+        "type"  : "npc",
+        "data"  : "ASJC_MaleCoach"
+    },
+    "ASJC_FemaleCoach" : {
+        "id"    : "ASJC_FemaleCoach",
+        "type"  : "npc",
+        "data"  : "ASJC_FemaleCoach"
+    },
+
+    "testNPCB" : {
+        "id"    : "testNPCB",
+        "type"  : "npc",
+        "data"  : "testNPCB"
+    },
+
+    "JPJC_Teacher1" : {
+        "id"    : "JPJC_Teacher1",
+        "type"  : "npc",
+        "data"  : "JPJC_Teacher1"
+    },
+    "JPJC_Teacher2" : {
+        "id"    : "JPJC_Teacher2",
+        "type"  : "npc",
+        "data"  : "JPJC_Teacher2"
+    },
+    "JPJC_Student1" : {
+        "id"    : "JPJC_Student1",
+        "type"  : "npc",
+        "data"  : "JPJC_Student1"
+    },
+    "JPJC_Student2" : {
+        "id"    : "JPJC_Student2",
+        "type"  : "npc",
+        "data"  : "JPJC_Student2"
+    },
+    "JPJC_Student3" : {
+        "id"    : "JPJC_Student3",
+        "type"  : "npc",
+        "data"  : "JPJC_Student3"
+    },
+    "JPJC_Student4" : {
+        "id"    : "JPJC_Student4",
+        "type"  : "npc",
+        "data"  : "JPJC_Student4"
+    },
+    "JPJC_RunCoach" : {
+        "id"    : "JPJC_RunCoach",
+        "type"  : "npc",
+        "data"  : "JPJC_RunCoach"
+    },
+    "JPJC_DramaT" : {
+        "id"    : "JPJC_DramaT",
+        "type"  : "npc",
+        "data"  : "JPJC_DramaT"
+    },
+    "JPJC_Reception" : {
+        "id"    : "JPJC_Reception",
+        "type"  : "npc",
+        "data"  : "JPJC_Reception"
+    },
+
+    "testStuA" : {
+        "id"    : "testStuA",
+        "type"  : "student",
+        "data"  : "testStuA"
+    },
+
+    "MIJC_Teacher1" : {
+        "id"    : "MIJC_Teacher1",
+        "type"  : "npc",
+        "data"  : "MIJC_Teacher1"
+    },
+    "MIJC_Teacher2" : {
+        "id"    : "MIJC_Teacher2",
+        "type"  : "npc",
+        "data"  : "MIJC_Teacher2"
+    },
+    "MIJC_Student1" : {
+        "id"    : "MIJC_Student1",
+        "type"  : "npc",
+        "data"  : "MIJC_Student1"
+    },
+    "MIJC_Student2" : {
+        "id"    : "MIJC_Student2",
+        "type"  : "npc",
+        "data"  : "MIJC_Student2"
+    },
+    "MIJC_Student3" : {
+        "id"    : "MIJC_Student3",
+        "type"  : "npc",
+        "data"  : "MIJC_Student3"
+    },
+    "MIJC_Student4" : {
+        "id"    : "MIJC_Student4",
+        "type"  : "npc",
+        "data"  : "MIJC_Student4"
+    },
+    "MIJC_Principal" : {
+        "id"    : "MIJC_Principal",
+        "type"  : "npc",
+        "data"  : "MIJC_Principal"
+    },
+    "MIJC_Reception" : {
+        "id"    : "MIJC_Reception",
+        "type"  : "npc",
+        "data"  : "MIJC_Reception"
+    },
+    "MIJC_TennisCoach" : {
+        "id"    : "MIJC_TennisCoach",
+        "type"  : "npc",
+        "data"  : "MIJC_TennisCoach"
+    },
+    "MIJC_RunCoach" : {
+        "id"    : "MIJC_RunCoach",
+        "type"  : "npc",
+        "data"  : "MIJC_RunCoach"
+    },
+    "MIJC_Chef" : {
+        "id"    : "MIJC_Chef",
+        "type"  : "npc",
+        "data"  : "MIJC_Chef"
+    },
+
+    "testStuB" : {
+        "id"    : "testStuB",
+        "type"  : "student",
+        "data"  : "testStuB"
+    },
+
+    "NJC_Teacher1" : {
+        "id"    : "NJC_Teacher1",
+        "type"  : "npc",
+        "data"  : "NJC_Teacher1"
+    },
+    "NJC_Teacher2" : {
+        "id"    : "NJC_Teacher2",
+        "type"  : "npc",
+        "data"  : "NJC_Teacher2"
+    },
+    "NJC_Student1" : {
+        "id"    : "NJC_Student1",
+        "type"  : "Student",
+        "data"  : "SH"
+    },
+    "NJC_Student2" : {
+        "id"    : "NJC_Student2",
+        "type"  : "npc",
+        "data"  : "NJC_Student2"
+    },
+    "NJC_Student3" : {
+        "id"    : "NJC_Student3",
+        "type"  : "npc",
+        "data"  : "NJC_Student3"
+    },
+    "NJC_Student4" : {
+        "id"    : "NJC_Student4",
+        "type"  : "npc",
+        "data"  : "NJC_Student4"
+    },
+    "NJC_Principal" : {
+        "id"    : "NJC_Principal",
+        "type"  : "npc",
+        "data"  : "NJC_Principal"
+    },
+    "NJC_Reception" : {
+        "id"    : "NJC_Reception",
+        "type"  : "npc",
+        "data"  : "NJC_Reception"
+    },
+    "NJC_Music" : {
+        "id"    : "NJC_Music",
+        "type"  : "npc",
+        "data"  : "NJC_Music"
+    },
+    "NJC_RunCoach" : {
+        "id"    : "NJC_RunCoach",
+        "type"  : "npc",
+        "data"  : "NJC_RunCoach"
+    },
+
+    "testEnterA" : {
+        "id"    : "testEnterA",
+        "type"  : "enter",
+        "data"  : ["testB", 14, 10]
+    },
+
+    "RIJC_Teacher1" : {
+        "id"    : "RIJC_Teacher1",
+        "type"  : "npc",
+        "data"  : "RIJC_Teacher1"
+    },
+    "RIJC_Teacher2" : {
+        "id"    : "RIJC_Teacher2",
+        "type"  : "npc",
+        "data"  : "RIJC_Teacher2"
+    },
+    "RIJC_Student1" : {
+        "id"    : "RIJC_Student1",
+        "type"  : "npc",
+        "data"  : "RIJC_Student1"
+    },
+    "RIJC_Student2" : {
+        "id"    : "RIJC_Student2",
+        "type"  : "npc",
+        "data"  : "RIJC_Student2"
+    },
+    "RIJC_ComputerT" : {
+        "id"    : "RIJC_ComputerT",
+        "type"  : "npc",
+        "data"  : "RIJC_ComputerT"
+    },
+    "RIJC_DebateT" : {
+        "id"    : "RIJC_DebateT",
+        "type"  : "npc",
+        "data"  : "RIJC_DebateT"
+    },
+    "RIJC_ScienceT" : {
+        "id"    : "RIJC_ScienceT",
+        "type"  : "npc",
+        "data"  : "RIJC_ScienceT"
+    },
+    "RIJC_Principal" : {
+        "id"    : "RIJC_Principal",
+        "type"  : "student",
+        "data"  : "SPS"
+    },
+    "RIJC_SwimmingC" : {
+        "id"    : "RIJC_SwimmingC",
+        "type"  : "npc",
+        "data"  : "RIJC_SwimmingC"
+    },
+
+    "testEnterB" : {
+        "id"    : "testEnterB",
+        "type"  : "enter",
+        "data"  : ["testA", 14, 7]
+    },
+
+    "testExitA" : {
+        "id"    : "testEnterA",
+        "type"  : "exit",
+        "data"  : "testExitA"
+    },
+
+    "testExitB" : {
+        "id"    : "testExitB",
+        "type"  : "exit",
+        "data"  : "testExitB"
+    },
+
+    "testDecoA" : {
+        "id"    : "testDecoA",
+        "type"  : "enter",
+        "data"  : "testDecoA"
+    },
+
+    "testDecoB" : {
+        "id"    : "testDecoB",
+        "type"  : "deco",
+        "data"  : "testDecoB"
+    },
+
+
+
+    "testCenterDoor" : {
+        "id"    : "testCenterDoor",
+        "type"  : "enter",
+        "data"  : ["testCentr", 6, 15]
+    },
+
+    "testCityGate"  : {
+        "id"    : "testCityGate",
+        "type"  : "gate",
+        "data"  : ["testRoute", 11, 15]
+    },
+
+    "testCenterExit" : {
+        "id"    : "testCenterExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+
+    "testCenterEle" : {
+        "id"    : "testCenterEle",
+        "type"  : "enter",
+        "data"  : ["testCenterUp", 1, 13]
+    },
+
+    "testCenterUpExit" : {
+        "id"    : "testCenterUpExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+
+    "testRouteGate" : {
+        "id"    : "testRouteGate",
+        "type"  : "gate",
+        "data"  : ["testCity", 4, 0]
+    },
+
+    "exitBus" : {
+        "id"    : "exitBus",
+        "type"  : "transport",
+        "data"  : "none"
+    },
+
+    "exitMRT" : {
+        "id"    : "exitMRT",
+        "type"  : "transport",
+        "data"  : "none"
+    },
+
+    "ASJC_CampusToCanteen" : {
+        "id"    : "ASJC_CampusToCanteen",
+        "type"  : "enter",
+        "data"  : ["ASJC_Canteen", 8, 10]
+    },
+    "ASJC_CampusToLibrary" : {
+        "id"    : "ASJC_CampusToLibrary",
+        "type"  : "enter",
+        "data"  : ["ASJC_Library", 10, 8]
+    },
+    "ASJC_CampusToHallway" : {
+        "id"    : "ASJC_CampusToHallway",
+        "type"  : "enter",
+        "data"  : ["ASJC_Hallway", 6, 12]
+    },
+    "ASJC_CampusToSportsField" : {
+        "id"    : "ASJC_CampusToSportsField",
+        "type"  : "enter",
+        "data"  : ["ASJC_SportsField", 12, 14]
+    },
+
+    "ASJC_CanteenExit" : {
+        "id"    : "ASJC_CanteenExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_LibraryExit" : {
+        "id"    : "ASJC_LibraryExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_HallwayExit" : {
+        "id"    : "ASJC_HallwayExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_HallwayToClassroom" : {
+        "id"    : "ASJC_HallwayToClassroom",
+        "type"  : "enter",
+        "data"  : ["ASJC_Classroom", 8, 10]
+    },
+    "ASJC_HallwayToComputerLab" : {
+        "id"    : "ASJC_HallwayToComputerLab",
+        "type"  : "enter",
+        "data"  : ["ASJC_ComputerLab", 10, 8]
+    },
+    "ASJC_ClassroomExit" : {
+        "id"    : "ASJC_ClassroomExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_ComputerLabExit" : {
+        "id"    : "ASJC_ComputerLabExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_ScienceLabExit" : {
+        "id"    : "ASJC_ScienceLabExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "ASJC_SportsFieldExit" : {
+        "id"    : "ASJC_SportsFieldExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+
+    "JPJC_CampusToLibrary" : {
+    "id"    : "JPJC_CampusToLibrary",
+    "type"  : "enter",
+    "data"  : ["JPJC_Library", 10, 8]
+    },
+    "JPJC_CampusToHallway" : {
+        "id"    : "JPJC_CampusToHallway",
+        "type"  : "enter",
+        "data"  : ["JPJC_Hallway", 6, 12]
+    },
+    "JPJC_CampusToAcademicBlock" : {
+        "id"    : "JPJC_CampusToAcademicBlock",
+        "type"  : "enter",
+        "data"  : ["JPJC_AcademicBlock", 8, 10]
+    },
+    "JPJC_CampusToDramaClub" : {
+        "id"    : "JPJC_CampusToDramaClub",
+        "type"  : "enter",
+        "data"  : ["JPJC_DramaClub", 12, 14]
+    },
+    "JPJC_CampusToRunningTrack" : {
+        "id"    : "JPJC_CampusToRunningTrack",
+        "type"  : "enter",
+        "data"  : ["JPJC_RunningTrack", 10, 8]
+    },
+    "JPJC_CampusToBasketball" : {
+        "id"    : "JPJC_CampusToBasketball",
+        "type"  : "enter",
+        "data"  : ["JPJC_Basketball", 8, 10]
+    },
+    "JPJC_CampusToLobby" : {
+        "id"    : "JPJC_CampusToLobby",
+        "type"  : "enter",
+        "data"  : ["JPJC_Lobby", 6, 12]
+    },
+
+    "JPJC_LibraryExit" : {
+        "id"    : "JPJC_LibraryExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_HallwayExit" : {
+        "id"    : "JPJC_HallwayExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_AcademicBlockExit" : {
+        "id"    : "JPJC_AcademicBlockExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_DramaClubExit" : {
+        "id"    : "JPJC_DramaClubExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_RunningTrackExit" : {
+        "id"    : "JPJC_RunningTrackExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_BasketballExit" : {
+        "id"    : "JPJC_BasketballExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+    "JPJC_LobbyExit" : {
+        "id"    : "JPJC_LobbyExit",
+        "type"  : "exit",
+        "data"  : "none"
+    },
+
+
+    "MJC_CampusToHallway": {
+        "id": "MJC_CampusToHallway",
+        "type": "enter",
+        "data": ["MJC_hallway", 8, 10]
+    },
+    "MJC_CampusToLobby": {
+        "id": "MJC_CampusToLobby",
+        "type": "enter",
+        "data": ["MJC_Lobby", 6, 12]
+    },
+    "MJC_CampusToBuilding": {
+        "id": "MJC_CampusToBuilding",
+        "type": "enter",
+        "data": ["MJC_building", 10, 8]
+    },
+    "MJC_CampusToBuilding2": {
+        "id": "MJC_CampusToBuilding2",
+        "type": "enter",
+        "data": ["MJC_building2", 8, 10]
+    },
+    "MJC_CampusToClassroom": {
+        "id": "MJC_CampusToClassroom",
+        "type": "enter",
+        "data": ["MJC_Classroom", 6, 12]
+    },
+    "MJC_CampusToClassroom2": {
+        "id": "MJC_CampusToClassroom2",
+        "type": "enter",
+        "data": ["MJC_Classroom2", 8, 10]
+    },
+    "MJC_CampusToCanteen": {
+        "id": "MJC_CampusToCanteen",
+        "type": "enter",
+        "data": ["MJC_Canteen", 10, 8]
+    },
+    "MJC_CampusToCanteen2": {
+        "id": "MJC_CampusToCanteen2",
+        "type": "enter",
+        "data": ["MJC_canteen2", 8, 10]
+    },
+    "MJC_CampusToAuditorium": {
+        "id": "MJC_CampusToAuditorium",
+        "type": "enter",
+        "data": ["MJC_auditorium", 6, 12]
+    },
+    "MJC_CampusToTennis": {
+        "id": "MJC_CampusToTennis",
+        "type": "enter",
+        "data": ["MJC_Tennis", 8, 10]
+    },
+    "MJC_CampusToBasketball": {
+        "id": "MJC_CampusToBasketball",
+        "type": "enter",
+        "data": ["MJC_basketball", 10, 8]
+    },
+    "MJC_CampusToRunningTrack": {
+        "id": "MJC_CampusToRunningTrack",
+        "type": "enter",
+        "data": ["MJC_runningtrack", 8, 10]
+    },
+
+    "MJC_HallwayExit": {
+        "id": "MJC_HallwayExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_LobbyExit": {
+        "id": "MJC_LobbyExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_BuildingExit": {
+        "id": "MJC_BuildingExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_Building2Exit": {
+        "id": "MJC_Building2Exit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_ClassroomExit": {
+        "id": "MJC_ClassroomExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_Classroom2Exit": {
+        "id": "MJC_Classroom2Exit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_CanteenExit": {
+        "id": "MJC_CanteenExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_Canteen2Exit": {
+        "id": "MJC_Canteen2Exit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_AuditoriumExit": {
+        "id": "MJC_AuditoriumExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_TennisExit": {
+        "id": "MJC_TennisExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_BasketballExit": {
+        "id": "MJC_BasketballExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "MJC_RunningTrackExit": {
+        "id": "MJC_RunningTrackExit",
+        "type": "exit",
+        "data": "none"
+    },
+
+    "NJC_CampusToHallway": {
+        "id": "NJC_CampusToHallway",
+        "type": "enter",
+        "data": ["NJC_hallway", 8, 10]
+    },
+    "NJC_CampusToMusicRoom": {
+        "id": "NJC_CampusToMusicRoom",
+        "type": "enter",
+        "data": ["NJC_music_room", 6, 12]
+    },
+    "NJC_CampusToAuditorium": {
+        "id": "NJC_CampusToAuditorium",
+        "type": "enter",
+        "data": ["NJC_Auditorium1", 8, 10]
+    },
+    "NJC_CampusToClassroom": {
+        "id": "NJC_CampusToClassroom",
+        "type": "enter",
+        "data": ["NJC_classroom", 10, 8]
+    },
+    "NJC_CampusToScienceLab": {
+        "id": "NJC_CampusToScienceLab",
+        "type": "enter",
+        "data": ["NJC_ScienceLab", 8, 10]
+    },
+    "NJC_CampusToCanteen": {
+        "id": "NJC_CampusToCanteen",
+        "type": "enter",
+        "data": ["NJC_canteen", 6, 12]
+    },
+    "NJC_CampusToTrack": {
+        "id": "NJC_CampusToTrack",
+        "type": "enter",
+        "data": ["NJC_track", 8, 10]
+    },
+
+    "NJC_HallwayExit": {
+        "id": "NJC_HallwayExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_MusicRoomExit": {
+        "id": "NJC_MusicRoomExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_AuditoriumExit": {
+        "id": "NJC_AuditoriumExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_ClassroomExit": {
+        "id": "NJC_ClassroomExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_ScienceLabExit": {
+        "id": "NJC_ScienceLabExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_CanteenExit": {
+        "id": "NJC_CanteenExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "NJC_TrackExit": {
+        "id": "NJC_TrackExit",
+        "type": "exit",
+        "data": "none"
+    },
+
+    "RJC_CampusToLibrary": {
+        "id": "RJC_CampusToLibrary",
+        "type": "enter",
+        "data": ["RJC_library", 8, 10]
+    },
+    "RJC_CampusToComputerLab": {
+        "id": "RJC_CampusToComputerLab",
+        "type": "enter",
+        "data": ["RJC_ComputerLab", 6, 12]
+    },
+    "RJC_CampusToCanteen": {
+        "id": "RJC_CampusToCanteen",
+        "type": "enter",
+        "data": ["RJC_Canteen", 10, 8]
+    },
+    "RJC_CampusToClassroom": {
+        "id": "RJC_CampusToClassroom",
+        "type": "enter",
+        "data": ["RJC_classroom", 8, 10]
+    },
+    "RJC_CampusToScienceLab": {
+        "id": "RJC_CampusToScienceLab",
+        "type": "enter",
+        "data": ["RJC_ScienceLab", 6, 12]
+    },
+    "RJC_CampusToBasketball": {
+        "id": "RJC_CampusToBasketball",
+        "type": "enter",
+        "data": ["RJC_Basketball", 8, 10]
+    },
+    "RJC_CampusToDebateHall": {
+        "id": "RJC_CampusToDebateHall",
+        "type": "enter",
+        "data": ["RJC_DebateHall", 10, 8]
+    },
+    "RJC_CampusToSwimmingPool": {
+        "id": "RJC_CampusToSwimmingPool",
+        "type": "enter",
+        "data": ["RJC_SwimminPool", 8, 10]
+    },
+    "RJC_CampusToLobby": {
+        "id": "RJC_CampusToLobby",
+        "type": "enter",
+        "data": ["RJC_lobby", 6, 12]
+    },
+
+    "RJC_LibraryExit": {
+        "id": "RJC_LibraryExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_ComputerLabExit": {
+        "id": "RJC_ComputerLabExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_CanteenExit": {
+        "id": "RJC_CanteenExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_ClassroomExit": {
+        "id": "RJC_ClassroomExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_ScienceLabExit": {
+        "id": "RJC_ScienceLabExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_BasketballExit": {
+        "id": "RJC_BasketballExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_DebateHallExit": {
+        "id": "RJC_DebateHallExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_SwimmingPoolExit": {
+        "id": "RJC_SwimmingPoolExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "RJC_LobbyExit": {
+        "id": "RJC_LobbyExit",
+        "type": "exit",
+        "data": "none"
+    },
+    "Computer": {
+        "id": "Computer",
+        "type": "computer",
+        "data": "none"
+    },
+    "GateA" : {
+        "id"    : "GateA",
+        "type"  : "enter",
+        "data"  : ["RIJC_Campus", 14, 10]
+    },
+    "GateB" : {
+        "id"    : "GateB",
+        "type"  : "enter",
+        "data"  : ["RIJC_Library", 5, 10]
+    },
+    "GateC" : {
+        "id"    : "GateC",
+        "type"  : "enter",
+        "data"  : ["RIJC_ComputerLab", 14, 10]
+    },
+    "GateD" : {
+        "id"    : "GateD",
+        "type"  : "enter",
+        "data"  : ["RIJC_Classroom", 5, 10]
+    },
+    "GateE" : {
+        "id"    : "GateE",
+        "type"  : "enter",
+        "data"  : ["RIJC_ScienceLab", 14, 10]
+    },
+    "GateF" : {
+        "id"    : "GateF",
+        "type"  : "enter",
+        "data"  : ["RIJC_DebateHall", 5, 10]
+    },
+    "GateG" : {
+        "id"    : "GateG",
+        "type"  : "enter",
+        "data"  : ["RIJC_Canteen", 14, 10]
+    },
+    "GateH" : {
+        "id"    : "GateH",
+        "type"  : "enter",
+        "data"  : ["RIJC_SwimmingPool", 5, 10]
+    },
+    "GateI" : {
+        "id"    : "GateI",
+        "type"  : "enter",
+        "data"  : ["RIJC_Lobby", 14, 10]
+    },
+    "GateBedroom" : {
+        "id"    : "GateBedroom",
+        "type"  : "enter",
+        "data"  : ["Bedroom", 5, 10]
+    },
+    "GateAA" : {
+        "id"    : "GateAA",
+        "type"  : "enter",
+        "data"  : ["NJC_Campus", 5, 11]
+    },
+    "GateAB" : {
+        "id"    : "GateAB",
+        "type"  : "enter",
+        "data"  : ["NJC_Classroom", 5, 10]
+    },
+    "GateAC" : {
+        "id"    : "GateAC",
+        "type"  : "enter",
+        "data"  : ["NJC_ScienceLab", 5, 10]
+    },
+    "GateAD" : {
+        "id"    : "GateAD",
+        "type"  : "enter",
+        "data"  : ["NJC_Auditorium", 14, 10]
+    },
+    "GateAE" : {
+        "id"    : "GateAE",
+        "type"  : "enter",
+        "data"  : ["NJC_canteen", 5, 10]
+    },
+    "GateAF" : {
+        "id"    : "GateAF",
+        "type"  : "enter",
+        "data"  : ["NJC_MusicRoom", 14, 10]
+    },
+    "GateAG" : {
+        "id"    : "GateAG",
+        "type"  : "enter",
+        "data"  : ["NJC_Track", 5, 10]
+    },
+    "GateBA" : {
+        "id"    : "GateBA",
+        "type"  : "enter",
+        "data"  : ["MIJC_Campus", 5, 11]
+    },
+    "GateBB" : {
+        "id"    : "GateBB",
+        "type"  : "enter",
+        "data"  : ["MIJC_Hallway", 14, 10]
+    },
+    "GateBC" : {
+        "id"    : "GateBC",
+        "type"  : "enter",
+        "data"  : ["MIJC_Lobby", 5, 10]
+    },
+    "GateBD" : {
+        "id"    : "GateBD",
+        "type"  : "enter",
+        "data"  : ["MIJC_Classroom", 14, 10]
+    },
+    "GateBE" : {
+        "id"    : "GateBE",
+        "type"  : "enter",
+        "data"  : ["MIJC_Canteen", 5, 10]
+    },
+    "GateBF" : {
+        "id"    : "GateBF",
+        "type"  : "enter",
+        "data"  : ["MIJC_Auditorium", 14, 10]
+    },
+    "GateBG" : {
+        "id"    : "GateBG",
+        "type"  : "enter",
+        "data"  : ["MIJC_Tennis", 5, 10]
+    },
+    "GateBH" : {
+        "id"    : "GateBH",
+        "type"  : "enter",
+        "data"  : ["MIJC_RunningTrack", 14, 10]
+    },
+    "GateCA" : {
+        "id"    : "GateCA",
+        "type"  : "enter",
+        "data"  : ["JPJC_Campus", 5, 11]
+    },
+    "GateCB" : {
+        "id"    : "GateCA",
+        "type"  : "enter",
+        "data"  : ["JPJC_Library", 14, 10]
+    },
+    "GateCC" : {
+        "id"    : "GateBC",
+        "type"  : "enter",
+        "data"  : ["JPJC_Hallway", 5, 10]
+    },
+    "GateCD" : {
+        "id"    : "GateCD",
+        "type"  : "enter",
+        "data"  : ["JPJC_AcademicBlock", 14, 10]
+    },
+    "GateCE" : {
+        "id"    : "GateCE",
+        "type"  : "enter",
+        "data"  : ["JPJC_DramaClub", 5, 10]
+    },
+    "GateCF" : {
+        "id"    : "GateCF",
+        "type"  : "enter",
+        "data"  : ["JPJC_Classroom", 14, 10]
+    },
+    "GateCG" : {
+        "id"    : "GateCG",
+        "type"  : "enter",
+        "data"  : ["JPJC_RunningTrack", 5, 10]
+    },
+    "GateCH" : {
+        "id"    : "GateCH",
+        "type"  : "enter",
+        "data"  : ["JPJC_Basketball", 14, 10]
+    },
+    "GateDA" : {
+        "id"    : "GateDA",
+        "type"  : "enter",
+        "data"  : ["ASJC_Campus", 5, 11]
+    },
+   "GateDB" : {
+        "id"    : "GateCA",
+        "type"  : "enter",
+        "data"  : ["ASJC_Library", 14, 10]
+    },
+    "GateDC" : {
+        "id"    : "GateDC",
+        "type"  : "enter",
+        "data"  : ["ASJC_Hallway", 5, 10]
+    },
+    "GateDD" : {
+        "id"    : "GateDD",
+        "type"  : "enter",
+        "data"  : ["ASJC_Classroom", 14, 10]
+    },
+    "GateDE" : {
+        "id"    : "GateCE",
+        "type"  : "enter",
+        "data"  : ["ASJC_ComputerLab", 5, 10]
+    },
+    "GateDF" : {
+        "id"    : "GateCF",
+        "type"  : "enter",
+        "data"  : ["ASJC_Canteen", 14, 10]
+    },
+    "GateDG" : {
+        "id"    : "GateCG",
+        "type"  : "enter",
+        "data"  : ["ASJC_ScienceLab", 5, 10]
+    },
+    "GateDH" : {
+        "id"    : "GateDH",
+        "type"  : "enter",
+        "data"  : ["ASJC_BasketBall", 14, 10]
+    }
+   
+}

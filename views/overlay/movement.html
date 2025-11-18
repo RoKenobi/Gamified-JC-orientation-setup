@@ -1,0 +1,72 @@
+<link rel="stylesheet" type="text/css" href="../../styles/overlay/movement.css">
+
+<p id="movementD">0</p>
+<div>
+    <img onmousedown=moveMouseDown(event) onmouseup=moveMouseUp(event) id="gamepad" src="" width="20%" height="20%">
+    <img onclick=action(event) id="action" src="" width="25%" height="25%">
+</div>
+
+<script type="module">
+    import overlayFileJson from '../../data/file/Overlay.json' with { type: 'json' };
+    document.getElementById("gamepad").src = overlayFileJson.Gamepad;
+    document.getElementById("action").src = overlayFileJson.Talk;
+</script>
+
+<script type="text/javascript">
+    let mouseLoc = null;
+    let interval = null;
+
+    function moveMouseDown(event) {
+        event.preventDefault();
+        mouseLoc = event;
+        interval = setInterval(movementPos, 100);
+    }
+
+    function moveMouseUp(event) {
+        event.preventDefault();
+        mouseLoc = null;
+        clearInterval(interval);
+    }
+
+    function movementPos() {
+        event = mouseLoc;
+        gamepadWidth = document.getElementById("gamepad").clientWidth;
+        gamepadHeight = document.getElementById("gamepad").clientHeight;
+        let movementD = document.getElementById("movementD");
+        const x = event.offsetX/gamepadWidth;
+        const y = event.offsetY/gamepadHeight;
+
+        // Move Left
+        if (x>0.02 && x<0.35 && y>0.35 && y<0.8) {
+            movementD.innerHTML = 1;
+        }
+
+        // Move Right
+        else if (x>0.6 && x<1 && y>0.35 && y<0.8) {
+            movementD.innerHTML = 2;
+        }
+
+        // Move Up
+        else if (x>0.3 && x<0.7 && y>0.02 && y<0.4) {
+            movementD.innerHTML = 3;
+        }
+
+        // Move Down
+        else if (x>0.3 && x<0.7 && y>0.6 && y<1) {
+            movementD.innerHTML = 4;
+        }
+
+        // None of the above (Idle)
+        else {
+            movementD.innerHTML = 0;
+        }
+
+        // Debugging
+        // console.log("clientX: " + event.clientX + " - clientY: " + event.clientY)
+    }
+
+    function action(event) {
+        // Action
+        movementD.innerHTML = 5;
+    }
+</script>

@@ -1,0 +1,307 @@
+{
+    "testenterjc" : {
+        "image" : "./assets/images/test/testEnterA.png",
+        "x"     : 0,
+        "y"     : 1
+    },
+
+    "testEnterA" : {
+        "image" : "./assets/images/test/testEnterA.png",
+        "x"     : 14,
+        "y"     : 1
+    },
+
+    "testEnterB" : {
+        "image" : "./assets/images/test/testEnterB.png",
+        "x"     : 14,
+        "y"     : 4
+    },
+
+    "testExitA" : {
+        "image" : "./assets/images/test/testExitA.png",
+        "x"     : 14,
+        "y"     : 7
+    },
+
+    "testExitB" : {
+        "image" : "./assets/images/test/testExitB.png",
+        "x"     : 14,
+        "y"     : 10
+    },
+
+    "testDecoA" : {
+        "image" : "./assets/images/test/testDecoA.png",
+        "x"     : 7,
+        "y"     : 5
+    },
+
+    "testDecoB" : {
+        "image" : "./assets/images/test/testDecoB.png",
+        "x"     : 7,
+        "y"     : 9
+    },
+
+
+    "testCenterDoor" : {
+        "image" : "./assets/images/test/testEnterA.png",
+        "x"     : 5,
+        "y"     : 14
+    },
+
+    "testCityGate" : {
+        "image" : "./assets/images/test/testEnterB.png",
+        "x"     : 3,
+        "y"     : 0
+    },
+
+    "testCenterExit" : {
+        "image" : "./assets/images/test/testExitA.png",
+        "x"     : 6,
+        "y"     : 15
+    },
+
+    "testCenterEle" : {
+        "image" : "./assets/images/test/testEnterB.png",
+        "x"     : 1,
+        "y"     : 13
+    },
+
+    "testCenterUpExit" : {
+        "image" : "./assets/images/test/testExitB.png",
+        "x"     : 1,
+        "y"     : 13
+    },
+
+    "testRouteGate" : {
+        "image" : "./assets/images/test/testExitA.png",
+        "x"     : 10,
+        "y"     : 15
+    },
+
+    "exitBus" : {
+        "image" : "./assets/images/ui/arrow.gif",
+        "x"     : 0,
+        "y"     : 3
+    },
+
+    "exitMRT" : {
+        "image" : "./assets/images/ui/arrow.gif",
+        "x"     : 0,
+        "y"     : 2
+    },
+    "Computer" : {
+        "image" : "./assets/images/npc/Computer.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+    "GateA" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateB" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 3,
+        "y"     : 6
+    },
+    "GateC" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateD" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateE" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateF" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateG" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateH" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateI" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBedroom" : {
+        "image" : "./assets/images/test/GateBedroom.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAA" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 16
+    },
+    "GateAB" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAC" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAD" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAE" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAF" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAG" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateAH" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBA" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 7,
+        "y"     : 16
+    },
+    "GateBB" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBC" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBD" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBE" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBF" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBG" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateBH" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCA" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 7,
+        "y"     : 3
+    },
+    "GateCB" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCC" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCD" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCE" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCF" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCG" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateCH" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDA" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 9,
+        "y"     : 11
+    },
+    "GateDB" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDC" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDD" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDE" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDF" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDG" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    },
+    "GateDH" : {
+        "image" : "./assets/images/test/GateA.png",
+        "x"     : 12,
+        "y"     : 3
+    }
+}

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map Search Bar</title>
+    <link rel="stylesheet" href="styles/mapui.css" />
+    <script src="./main.js" defer></script>
+    <script src="../transport.js"></script>
+  </head>
+  <body>
+    <div class="search-container">
+      <div class="search-text">Map Search</div>
+      <button class="go-there-button" id="go-there-btn">Go There</button>
+
+      <div class="dropdown">
+        <div class="location-item current-location">
+          <div class="location-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="8"
+                fill="none"
+                stroke="#000"
+                stroke-width="2"
+              />
+              <circle cx="12" cy="12" r="3" fill="#000" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            class="location-input location-start"
+            placeholder="Current location"
+          />
+          <div class="search-icon search-start-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="location-item">
+          <div class="add-waypoint-container" id="add-waypoint-btn">
+            <div class="location-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10" fill="#e9e9e9" />
+                <path fill="#5f6368" d="M17 11h-4V7h-2v4H7v2h4v4h2v-4h4z" />
+              </svg>
+            </div>
+            <div class="add-waypoint">Add Waypoint</div>
+          </div>
+        </div>
+
+        <div class="location-item destination">
+          <div class="location-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="#E94335"
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+              />
+            </svg>
+          </div>
+          <input
+            type="text"
+            class="location-input location-end"
+            placeholder="Your destination"
+          />
+          <div class="search-icon search-end-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Locations Dropdown -->
+      <div class="locations-dropdown" id="current-location-dropdown">
+        <div class="current-location-item">
+          <div class="current-location-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="#4285F4"
+                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"
+              />
+            </svg>
+          </div>
+          <div class="location-details">
+            <div class="location-name">Current location</div>
+          </div>
+        </div>
+        <div class="search-results" id="search-results-container" style="display: none;"></div>
+      </div>
+
+      <!-- Validation Notification -->
+      <div class="notification" id="validation-notification" style="display: none;">
+        <div class="notification-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="#f44336"
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+            />
+          </svg>
+        </div>
+        <div class="notification-text"></div>
+      </div>
+
+      <!-- Route Results Dropdown -->
+      <div class="route-results-dropdown" id="route-results-dropdown" style="display: none;">
+        <div class="route-results-header">
+          <div class="close-route-results">
+          <button id="visit-destination-btn" class="visit-destination-button">Visit Destination</button>
+          </div>
+        </div>
+        <div class="route-summary" id="route-summary"></div>
+        <div class="route-segments" id="route-segments"></div>
+        </div>      </div> </div>
+
+    <!-- Main Application Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Cache elements
+        const searchContainer = document.querySelector(".search-container");
+        const searchText = document.querySelector(".search-text");
+        const dropdown = document.querySelector(".dropdown");
+        const locationsDropdown = document.getElementById("current-location-dropdown");
+        const routeResultsDropdown = document.getElementById("route-results-dropdown");
+        const routeOptionsPopup = document.getElementById("route-options-popup");
+        const goThereBtn = document.getElementById("go-there-btn");
+        const closeOptionsBtn = document.getElementById("close-options-btn");
+        const validationNotification = document.getElementById("validation-notification");
+        const notificationText = validationNotification.querySelector(".notification-text");
+        const addWaypointBtn = document.getElementById("add-waypoint-btn");
+        const searchResultsContainer = document.getElementById("search-results-container");
+        const visitDestinationBtn = document.getElementById("visit-destination-btn");
+
+        // Input fields
+        const startInput = document.querySelector(".location-start");
+        const endInput = document.querySelector(".location-end");
+
+        // Store route result at a higher scope
+        let routeResult = null;
+
+        // Initialize API variables
+        let elasticSearch, getCurrentLocation, getLocationName, useCurrentLocation, searchLocations, routeService, RoutingService;
+        function initAPIs() {
+          if (window.main) {
+            ({ elasticSearch, getCurrentLocation, getLocationName, useCurrentLocation, searchLocations, routeService, RoutingService } = window.main);
+            return true;
+          }
+          return false;
+        }
+        initAPIs();
+        if (!window.main) {
+          const apiCheckInterval = setInterval(() => {
+            if (initAPIs()) {
+              clearInterval(apiCheckInterval);
+              console.log("APIs initialized successfully");
+            }
+          }, 100);
+        }
+
+        let activeInput = null;
+        let activeWaypointInput = null;
+        let waypointCounter = 0;
+
+        // Show dropdown on container click (except Go There button)
+        searchContainer.addEventListener("click", (e) => {
+          if (!e.target.closest(".go-there-button")) {
+            dropdown.classList.add("active");
+            locationsDropdown.classList.remove("active");
+            routeResultsDropdown.style.display = "none";
+            searchText.style.display = "none";
+            validationNotification.style.display = "none";
+          }
+        });
+
+        function positionLocationsDropdown() {
+          const { bottom } = dropdown.getBoundingClientRect();
+          const { top, width } = searchContainer.getBoundingClientRect();
+          locationsDropdown.style.top = `${bottom - top}px`;
+          locationsDropdown.style.marginTop = "5px";
+          locationsDropdown.style.width = `${width}px`;
+        }
+
+        // Input click events
+        startInput.addEventListener("click", (e) => {
+          e.stopPropagation();
+          activeInput = "start";
+          activeWaypointInput = null;
+          positionLocationsDropdown();
+          locationsDropdown.classList.add("active");
+          validationNotification.style.display = "none";
+        });
+        endInput.addEventListener("click", (e) => {
+          e.stopPropagation();
+          activeInput = "end";
+          activeWaypointInput = null;
+          positionLocationsDropdown();
+          locationsDropdown.classList.add("active");
+          validationNotification.style.display = "none";
+        });
+
+        // Search functionality
+        async function performSearch(query) {
+          if (!searchLocations || query.trim() === "") {
+            searchResultsContainer.style.display = "none";
+            return;
+          }
+          try {
+            const results = await searchLocations(query);
+            displaySearchResults(results);
+          } catch (error) {
+            console.error("Search error:", error);
+            searchResultsContainer.innerHTML = '<div class="no-results">Error searching for locations</div>';
+            searchResultsContainer.style.display = "block";
+          }
+        }
+
+        function displaySearchResults(results) {
+          if (!results || !results.length) {
+            searchResultsContainer.innerHTML = '<div class="no-results">No locations found</div>';
+            searchResultsContainer.style.display = "block";
+            return;
+          }
+          let resultsHTML = "";
+          results.forEach((result, index) => {
+            const locationName = result.SEARCHVAL || "Unknown location";
+            const address = result.ADDRESS || "";
+            const building = result.BUILDING || "";
+            resultsHTML += `
+              <div class="search-result-item" data-index="${index}">
+                <div class="result-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                  </svg>
+                </div>
+                <div class="result-details">
+                  <div class="result-name">${locationName}</div>
+                  <div class="result-address">${address}${building ? ` (${building})` : ""}</div>
+                </div>
+              </div>
+            `;
+          });
+          searchResultsContainer.innerHTML = resultsHTML;
+          searchResultsContainer.style.display = "block";
+
+          document.querySelectorAll(".search-result-item").forEach((item) => {
+            const index = parseInt(item.dataset.index);
+            const result = results[index];
+            item.addEventListener("click", () => {
+              if (!routeService) {
+                console.error("Route service not available");
+                return;
+              }
+              const locationToUse = {
+                type: "search",
+                coordinates: { latitude: result.LATITUDE || 0, longitude: result.LONGITUDE || 0 },
+                details: { searchValue: result.SEARCHVAL || "Unknown location", address: result.ADDRESS || "", building: result.BUILDING || "" }
+              };
+              if (activeInput === "start") {
+                startInput.value = result.SEARCHVAL || "Location";
+                routeService.setStartLocation(locationToUse);
+              } else if (activeInput === "end") {
+                endInput.value = result.SEARCHVAL || "Location";
+                routeService.setEndLocation(locationToUse);
+              } else if (activeInput === "waypoint" && activeWaypointInput) {
+                activeWaypointInput.value = result.SEARCHVAL || "Location";
+                routeService.addWaypoint(locationToUse);
+              } else {
+                console.warn("No active input identified for the search result");
+              }
+              locationsDropdown.classList.remove("active");
+            });
+          });
+        }
+
+        startInput.addEventListener("input", function () {
+          activeInput = "start";
+          activeWaypointInput = null;
+          performSearch(this.value);
+        });
+        endInput.addEventListener("input", function () {
+          activeInput = "end";
+          activeWaypointInput = null;
+          performSearch(this.value);
+        });
+
+        // Current location selection
+        document.querySelector(".current-location-item").addEventListener("click", async function () {
+          if (!useCurrentLocation) {
+            console.error("Current location function not available");
+            validationNotification.style.display = "flex";
+            notificationText.textContent = "Current location function not available yet. Please try again in a moment.";
+            return;
+          }
+          try {
+            const inputField = activeInput === "start" ? startInput : activeInput === "end" ? endInput : activeWaypointInput;
+            if (inputField) {
+              inputField.value = "Getting location...";
+              await useCurrentLocation(activeInput);
+              inputField.value = "Current Location";
+              locationsDropdown.classList.remove("active");
+            }
+          } catch (error) {
+            console.error("Error getting current location:", error);
+            validationNotification.style.display = "flex";
+            notificationText.textContent = "Failed to get your current location. Please check your browser permissions.";
+            const inputField = activeInput === "start" ? startInput : activeInput === "end" ? endInput : activeWaypointInput;
+            if (inputField) inputField.value = "";
+          }
+        });
+
+        // Add waypoint functionality
+        addWaypointBtn.addEventListener("click", function () {
+          const waypointId = `waypoint-${waypointCounter++}`;
+          const destinationItem = document.querySelector(".destination");
+          const waypointItem = document.createElement("div");
+          waypointItem.className = "location-item waypoint";
+          waypointItem.id = waypointId;
+          waypointItem.innerHTML = `
+            <div class="location-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" fill="#4285F4" stroke="#4285F4" stroke-width="2"/>
+              </svg>
+            </div>
+            <input type="text" class="location-input location-waypoint" placeholder="Waypoint">
+            <div class="waypoint-actions">
+              <button class="waypoint-btn search-waypoint-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+              </button>
+              <button class="waypoint-btn remove-waypoint">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+              </button>
+            </div>
+          `;
+          dropdown.insertBefore(waypointItem, destinationItem);
+          const newWaypointInput = waypointItem.querySelector(".location-input");
+          newWaypointInput.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeInput = "waypoint";
+            activeWaypointInput = e.target;
+            positionLocationsDropdown();
+            locationsDropdown.classList.add("active");
+            validationNotification.style.display = "none";
+          });
+          newWaypointInput.addEventListener("input", function () {
+            activeInput = "waypoint";
+            activeWaypointInput = this;
+            performSearch(this.value);
+          });
+          waypointItem.querySelector(".remove-waypoint").addEventListener("click", (e) => {
+            e.stopPropagation();
+            const allWaypoints = document.querySelectorAll(".location-item.waypoint");
+            const waypointIndex = Array.from(allWaypoints).indexOf(waypointItem);
+            if (waypointIndex !== -1 && routeService) routeService.removeWaypoint(waypointIndex);
+            waypointItem.remove();
+          });
+          waypointItem.querySelector(".search-waypoint-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeInput = "waypoint";
+            activeWaypointInput = waypointItem.querySelector(".location-input");
+            positionLocationsDropdown();
+            locationsDropdown.classList.add("active");
+          });
+          newWaypointInput.focus();
+        });
+
+        goThereBtn.addEventListener("click", () => {
+          const allInputs = dropdown.querySelectorAll(".location-input");
+          let allFilled = true;
+          allInputs.forEach((input) => {
+            if (input.value.trim() === "") {
+              allFilled = false;
+              input.style.borderBottom = "2px solid #f44336";
+            }
+          });
+          if (allFilled) {
+            dropdown.classList.add("active");
+            routeResultsDropdown.style.display = "block";
+            validationNotification.style.display = "none";
+            calculateRoute();
+          } else {
+            validationNotification.style.display = "flex";
+            notificationText.textContent = "Please fill in all required location fields.";
+            setTimeout(() => { allInputs.forEach((input) => input.style.borderBottom = ""); }, 3000);
+          }
+        });
+
+        // Define the getLocationNameSafe function at a higher scope to avoid duplication
+        function getLocationNameSafe(location) {
+          try {
+            // First try to use the imported function if available
+            if (window.main && window.main.getLocationName) {
+              return window.main.getLocationName(location);
+            }
+            
+            // Fallback implementation if the imported function is not available
+            if (!location) return "Unknown location";
+            
+            if (location.type === "search" && location.details) {
+              return location.details.searchValue || `Location (${location.coordinates.latitude.toFixed(5)}, ${location.coordinates.longitude.toFixed(5)})`;
+            }
+            
+            if (location.type === "current") {
+              return "Current Location";
+            }
+            
+            return `Location (${location.coordinates.latitude.toFixed(5)}, ${location.coordinates.longitude.toFixed(5)})`;
+          } catch (e) {
+            console.error("Error getting location name:", e);
+            return "Unknown location";
+          }
+        }
+
+        // Utility functions
+        function formatDistance(meters) {
+          return meters < 1000 ? `${meters.toFixed(0)} m` : `${(meters / 1000).toFixed(2)} km`;
+        }
+        
+        function formatDuration(seconds) {
+          const hours = Math.floor(seconds / 3600);
+          const minutes = Math.floor((seconds % 3600) / 60);
+          const remainingSeconds = seconds % 60;
+          return `${hours > 0 ? hours + " hr " : ""}${(minutes || hours > 0) ? minutes + " min " : ""}${remainingSeconds || (hours === 0 && minutes === 0) ? remainingSeconds + " sec" : ""}`.trim();
+        }
+        
+        function calculateDirectDistance(lat1, lon1, lat2, lon2) {
+          // Haversine formula to calculate the great-circle distance between two points
+          const R = 6371; // Radius of the Earth in km
+          const dLat = (lat2 - lat1) * Math.PI / 180;
+          const dLon = (lon2 - lon1) * Math.PI / 180;
+          const a = 
+            Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+          const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+          return R * c; // Distance in km
+        }
+
+        async function calculateRoute() {
+          if (!routeService) {
+            console.error("Route service not available");
+            return;
+          }
+          const startLocation = routeService.getStartLocation();
+          const endLocation = routeService.getEndLocation();
+          const waypoints = routeService.getWaypoints();
+          if (!startLocation || !endLocation) {
+            validationNotification.style.display = "flex";
+            notificationText.textContent = "Please select both start and end locations.";
+            return;
+          }
+          if (startLocation.coordinates.latitude === endLocation.coordinates.latitude &&
+              startLocation.coordinates.longitude === endLocation.coordinates.longitude) {
+            validationNotification.style.display = "flex";
+            notificationText.textContent = "Start and end locations cannot be the same.";
+            return;
+          }
+          const routeType = "pt"; 
+          const routeSummaryElement = document.getElementById("route-summary");
+          const routeSegmentsElement = document.getElementById("route-segments");
+          
+          console.log("Calculating route of type:", routeType);
+          
+          routeSummaryElement.innerHTML = '<div style="text-align: center; padding: 10px;">Calculating route...</div>';
+          routeSegmentsElement.innerHTML = "";
+          
+          const startName = getLocationNameSafe(startLocation);
+          const endName = getLocationNameSafe(endLocation);
+          
+          try {
+            const params = {
+              startLat: startLocation.coordinates.latitude,
+              startLng: startLocation.coordinates.longitude,
+              endLat: endLocation.coordinates.latitude,
+              endLng: endLocation.coordinates.longitude,
+              routeType: routeType
+            };
+            
+            // Set required PT parameters
+            params.mode = "TRANSIT";
+            params.maxWalkDistance = "1000";
+            params.numItineraries = "3";
+            
+            // Use current date in format MM-DD-YYYY
+            const today = new Date();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const year = today.getFullYear();
+            params.date = `${month}-${day}-${year}`;
+            
+            // Use current time in format HHMMSS
+            const hours = String(today.getHours()).padStart(2, '0');
+            const minutes = String(today.getMinutes()).padStart(2, '0');
+            params.time = `${hours}${minutes}00`;
+            
+            console.log("Using PT parameters:", params);
+            
+            if (waypoints.length) {
+              const waypointsData = waypoints.map((wp) => ({
+                latitude: wp.coordinates.latitude,
+                longitude: wp.coordinates.longitude
+              }));
+              params.waypoints = JSON.stringify(waypointsData);
+            
+              const dateInput = document.getElementById("ptDate");
+              const timeInput = document.getElementById("ptTime");
+              
+              // Only use UI inputs if they exist and have values
+              const dateValue = dateInput?.value;
+              if (dateValue) {
+                const dateParts = dateValue.split("-");
+                if (dateParts.length === 3) {
+                  params.date = `${dateParts[1]}-${dateParts[2]}-${dateParts[0]}`;
+                }
+              }
+              
+              const timeValue = timeInput?.value;
+              if (timeValue) {
+                const timeParts = timeValue.split(":");
+                if (timeParts.length === 2) {
+                  params.time = `${timeParts[0]}${timeParts[1]}00`;
+                }
+              }
+            }
+            
+            try {
+              routeResult = await RoutingService.calculateRouteHandle(params);
+              
+              if (!routeResult) {
+                throw new Error("No route data received");
+              }
+              
+              if (routeResult.error) {
+                throw new Error(routeResult.message || "Failed to calculate route");
+              }
+            } catch (routeError) {
+              console.error("Route calculation error:", routeError);
+              
+              // Fallback to a simplified route calculation if the API fails
+              if (routeError.message?.includes("404") || routeError.code === "ERR_BAD_REQUEST") {
+                console.log("API connection failed with 404. Using fallback route calculation...");
+                
+                // Create a simplified route result with straight-line distance
+                const directDistance = calculateDirectDistance(
+                  startLocation.coordinates.latitude,
+                  startLocation.coordinates.longitude,
+                  endLocation.coordinates.latitude,
+                  endLocation.coordinates.longitude
+                );
+                
+                const speed = 25; 
+                
+                const durationHours = directDistance / speed;
+                const durationSeconds = Math.round(durationHours * 3600);
+                
+                routeResult = {
+                  segments: [{
+                    start: startLocation.coordinates,
+                    end: endLocation.coordinates,
+                    distance: directDistance * 1000, // convert to meters
+                    duration: durationSeconds,
+                    routeGeometry: "",
+                    rawData: {
+                      legs: [{
+                        mode: "TRANSIT",
+                        from: { name: startName },
+                        to: { name: endName },
+                        distance: directDistance * 1000,
+                        duration: durationSeconds,
+                        startTime: new Date().getTime(),
+                        endTime: new Date().getTime() + (durationSeconds * 1000)
+                      }],
+                      duration: durationSeconds,
+                      startTime: new Date().getTime(),
+                      endTime: new Date().getTime() + (durationSeconds * 1000)
+                    }
+                  }],
+                  totalDistance: directDistance * 1000,
+                  totalDuration: durationSeconds,
+                  routeType: routeType,
+                  isEstimated: true
+                };
+                
+                // Add warning to UI
+                routeSummaryElement.innerHTML = `
+                  <div style="background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px; margin-bottom: 10px; border-radius: 4px;">
+                    <strong>Note:</strong> Using estimated route due to routing service being unavailable. Distances and times are approximations.
+                  </div>`;
+              } else {
+                // For other errors, show error message
+                routeSummaryElement.innerHTML = `
+                  <div style="color: red; padding: 10px;">
+                    Error: ${routeError.message || "Failed to calculate route"}
+                  </div>`;
+                console.error("Route calculation error details:", routeError);
+                return;
+              }
+            }
+            
+            let summaryHTML = `
+              <div style="font-weight: bold; margin-bottom: 5px;">Public Transport Route:</div>
+              <div>${startName} to ${endName}</div>
+            `;
+            
+            if (waypoints.length) {
+              const waypointNames = waypoints.map(wp => getLocationNameSafe(wp)).join(", ");
+              summaryHTML += `<div>via ${waypointNames}</div>`;
+            }
+            
+            summaryHTML += `
+              <div style="margin-top: 10px;">
+                <div>Total Distance: ${formatDistance(routeResult.totalDistance)}</div>
+                <div>Total Duration: ${formatDuration(routeResult.totalDuration)}</div>
+              </div>
+            `;
+            
+            // Format for current time if needed
+            const now = new Date();
+            const currentTime = now.toLocaleTimeString([], {hour: 'numeric', minute:'2-digit'});
+            const durationMs = routeResult.totalDuration * 1000;
+            
+            // Create transport mode icons for PT
+            let modeIconsHTML = '';
+            let transportModes = [];
+            let transfersInfo = '';
+            let ptDepartureTime = currentTime;
+            let ptArrivalTime = new Date(now.getTime() + durationMs).toLocaleTimeString([], {hour: 'numeric', minute:'2-digit'});
+            
+            if (routeResult.itineraries && routeResult.itineraries.length > 0) {
+              const bestItinerary = routeResult.itineraries[0];
+              
+              // Extract transport modes
+              if (bestItinerary.legs) {
+                bestItinerary.legs.forEach(leg => {
+                  if (leg.mode && leg.mode !== "WALK" && !transportModes.includes(leg.mode)) {
+                    transportModes.push(leg.mode);
+                  }
+                });
+                
+                // Count transfers for PT
+                const nonWalkLegs = bestItinerary.legs.filter(leg => leg.mode !== "WALK").length;
+                const transfers = Math.max(0, nonWalkLegs - 1);
+                transfersInfo = `<div>${transfers} transfer${transfers !== 1 ? 's' : ''}</div>`;
+              }
+              
+              // Create transport mode icons
+              if (transportModes.includes("BUS")) {
+                modeIconsHTML += `
+                  <div style="margin-right: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                      <path fill="#4CAF50" d="M4 16c0 1.1.9 2 2 2h1v1c0 .55.45 1 1 1s1-.45 1-1v-1h8v1c0 .55.45 1 1 1s1-.45 1-1v-1h1c1.1 0 2-.9 2-2v-9c0-3.87-3.13-7-7-7H7c-3.87 0-7 3.13-7 7v9h4zM7 4h10c2.21 0 4 1.79 4 4v3H3V8c0-2.21 1.79-4 4-4zm-3 9h4v3H4v-3zm16 3h-4v-3h4v3z"/>
+                    </svg>
+                  </div>
+                `;
+              }
+              
+              if (transportModes.includes("RAIL") || transportModes.includes("SUBWAY") || transportModes.includes("TRAM")) {
+                modeIconsHTML += `
+                  <div style="margin-right: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                      <path fill="#2196F3" d="M12 2c-4.42 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z"/>
+                    </svg>
+                  </div>
+                `;
+              }
+            }
+            
+            // If no specific icons were set, use a generic icon
+            if (modeIconsHTML === '') {
+              modeIconsHTML = `
+                <div style="margin-right: 8px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                    <path fill="#757575" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                </div>
+              `;
+            }
+            
+            let durationMinutes = Math.round(routeResult.totalDuration / 60);
+            
+            if (routeResult.itineraries && routeResult.itineraries.length > 0) {
+              const bestItinerary = routeResult.itineraries[0];
+              const startTime = new Date(bestItinerary.startTime);
+              const endTime = new Date(bestItinerary.endTime);
+              durationMinutes = Math.round((endTime - startTime) / 60000);
+              ptDepartureTime = startTime.toLocaleTimeString([], {hour: 'numeric', minute:'2-digit'});
+              ptArrivalTime = endTime.toLocaleTimeString([], {hour: 'numeric', minute:'2-digit'});
+            }
+            
+            // Build PT route summary
+            summaryHTML = `
+              <div style="padding: 10px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <div style="font-weight: bold; font-size: 16px;">${startName} to ${endName}</div>
+                  <div style="color: #1e8e3e; font-weight: bold;">typically ${durationMinutes} min</div>
+                </div>
+                ${waypoints.length ? `<div style="margin-bottom: 10px;">via ${waypoints.map(wp => getLocationNameSafe(wp)).join(", ")}</div>` : ''}
+                
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                  <div style="display: flex; align-items: center;">
+                    ${modeIconsHTML}
+                  </div>
+                  <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between;">
+                      <div>${ptDepartureTime}</div>
+                      <div>${ptArrivalTime}</div>
+                    </div>
+                    <div style="position: relative; height: 4px; background-color: #e0e0e0; margin: 8px 0; border-radius: 2px;">
+                      <div style="position: absolute; left: 0; top: 0; height: 100%; width: 100%; background-color: #1e8e3e; border-radius: 2px;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: #5f6368; font-size: 14px;">
+                      ${transfersInfo}
+                      <div>Arrive ${ptArrivalTime}</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; color: #5f6368; font-size: 14px;">
+                  <div>Distance: ${formatDistance(routeResult.totalDistance)}</div>
+                  <div>${now.toLocaleDateString([], {weekday: 'short', month: 'short', day: 'numeric'})}</div>
+                </div>
+              </div>
+            `;
+            
+            routeSummaryElement.innerHTML = summaryHTML;
+            routeSegmentsElement.innerHTML = "";
+            if (routeResult.segments?.length) {
+              routeResult.segments.forEach((segment, index) => {
+                const fromName = index === 0 ? getLocationNameSafe(startLocation) : getLocationNameSafe(waypoints[index - 1]);
+                const toName = index === routeResult.segments.length - 1 ? getLocationNameSafe(endLocation) : getLocationNameSafe(waypoints[index]);
+                let segmentHTML = '';
+                
+                // Only show segment number if there are waypoints
+                if (waypoints.length > 0) {
+                  segmentHTML += `<div style="font-weight: bold; font-size: 18px; margin-bottom: 12px; padding: 10px; background-color: #4285F4; color: white; border-radius: 4px;">${fromName} to ${toName}</div>`;
+                } else {
+                  // For direct routes (no waypoints), don't show segment text
+                  segmentHTML += `<div style="font-weight: bold; font-size: 18px; margin-bottom: 12px; padding: 10px; background-color: #4285F4; color: white; border-radius: 4px;">Route Details</div>`;
+                }
+                
+                segmentHTML += `
+                  <div style="margin-bottom: 10px; padding: 0 10px;">Distance: ${formatDistance(segment.distance || 0)}</div>
+                  <div style="margin-bottom: 15px; padding: 0 10px;">Duration: ${formatDuration(segment.duration || 0)}</div>
+                `;
+                if (segment.rawData) {
+                  segmentHTML += `<div style="margin-top: 12px; padding: 15px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">`;
+                  if (Array.isArray(segment.rawData.legs)) {
+                    segmentHTML += `<div style="font-weight: bold; font-size: 16px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;">Journey Details:</div>`;
+                    
+                    // Create a container for all journey legs
+                    segmentHTML += `<div style="background-color: #ffffff; border-radius: 8px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">`;
+                    
+                    segment.rawData.legs.forEach((leg) => {
+                      const displayMode = leg.mode === "SUBWAY" || leg.mode === "TRAM" || leg.mode === "RAIL" ? "MRT" : leg.mode;
+                      const modeColorMap = { BUS: "#4CAF50", MRT: "#2196F3", TRANSIT: "#2196F3", WALK: "#FFC107" };
+                      const modeColor = modeColorMap[displayMode] || "#757575";
+                      const modeTextColor = displayMode === "WALK" ? "#000" : "#fff";
+                      
+                      // Each leg is now in a div with a colored left border but no background
+                      segmentHTML += `<div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; ${leg !== segment.rawData.legs[segment.rawData.legs.length - 1] ? '' : 'border-bottom: none;'}">`;
+                      
+                      // Mode indicator with colored background
+                      segmentHTML += `<div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 13px; margin-right: 8px; font-weight: bold; background-color: ${modeColor}; color: ${modeTextColor};">${displayMode}</span>`;
+                      
+                      if (["BUS", "RAIL", "TRANSIT", "SUBWAY"].includes(leg.mode)) {
+                        const routeName = leg.routeLongName || (leg.agencyName ? `${leg.agencyName} ${displayMode} ${leg.route}` : `${displayMode} ${leg.route}`);
+                        segmentHTML += (leg.mode === "RAIL" || leg.mode === "SUBWAY") && leg.from && leg.from.stopCode && leg.to && leg.to.stopCode 
+                          ? `<strong style="font-size: 15px; margin-left: 4px;">${routeName} (${leg.from.stopCode} to ${leg.to.stopCode})</strong>` 
+                          : `<strong style="font-size: 15px; margin-left: 4px;">${routeName}</strong>`;
+                      } else if (leg.mode === "WALK") {
+                        segmentHTML += `<strong style="font-size: 15px; margin-left: 4px;">Walking</strong>`;
+                      }
+                      
+                      segmentHTML += `</div>`;
+                      
+                      if (leg.startTime && leg.endTime) {
+                        const departureTime = new Date(leg.startTime);
+                        const arrivalTime = new Date(leg.endTime);
+                        segmentHTML += `<div style="margin: 5px 0;"><strong>From:</strong> ${leg.from?.name || "Unknown"} at ${departureTime.toLocaleTimeString()}</div>`;
+                        segmentHTML += `<div style="margin: 5px 0;"><strong>To:</strong> ${leg.to?.name || "Unknown"} at ${arrivalTime.toLocaleTimeString()}</div>`;
+                      }
+                      
+                      if (leg.distance || leg.duration) {
+                        segmentHTML += `<div style="display: flex; gap: 15px; margin-top: 8px;">`;
+                        if (leg.distance) segmentHTML += `<div><strong>Distance:</strong> ${formatDistance(leg.distance)}</div>`;
+                        if (leg.duration) segmentHTML += `<div><strong>Duration:</strong> ${formatDuration(leg.duration)}</div>`;
+                        segmentHTML += `</div>`;
+                      }
+                      
+                      if (leg.intermediateStops?.length) {
+                        segmentHTML += `<div style="margin-top: 10px;"><strong>Intermediate Stops:</strong></div>
+                        <ol style="margin: 8px 0 5px 20px; padding-left: 5px;">`;
+                        leg.intermediateStops.forEach((stop) => {
+                          const stopTime = new Date(stop.arrival);
+                          segmentHTML += `<li>${stop.name}${stop.stopCode ? ` (${stop.stopCode})` : ""} (${stopTime.toLocaleTimeString()})</li>`;
+                        });
+                        segmentHTML += `</ol>`;
+                      }
+                      
+                      segmentHTML += `</div>`;
+                    });
+                    
+                    // Close the container for all journey legs
+                    segmentHTML += `</div>`;
+                  }
+                  segmentHTML += `</div>`;
+                }
+                const segmentElement = document.createElement("div");
+                segmentElement.className = "route-segment";
+                segmentElement.innerHTML = segmentHTML;
+                routeSegmentsElement.appendChild(segmentElement);
+              });
+            }
+          } catch (error) {
+            console.error("Error calculating route:", error);
+            routeSummaryElement.innerHTML = `<div style="color: red; padding: 10px;">Error: ${error.message || "Failed to calculate route"}</div>`;
+          }
+        }
+
+        // Visit destination button event
+        visitDestinationBtn.addEventListener("click", () => {
+          console.log("Visit destination button clicked");
+          const journeyData = [];
+          
+          // Get route data
+          const startLocation = routeService.getStartLocation();
+          const endLocation = routeService.getEndLocation();
+          
+          // For public transport (PT), prepare journey data
+          if (routeResult && routeResult.segments) {
+            console.log("Route result found:", routeResult);
+            routeResult.segments.forEach(segment => {
+              if (segment.rawData && Array.isArray(segment.rawData.legs)) {
+                segment.rawData.legs.forEach(leg => {
+                  console.log("Processing leg:", leg.mode);
+                  if (leg.mode === "BUS") {
+                    journeyData.push([
+                      "bus", 
+                      leg.from?.name || "Unknown", 
+                      leg.to?.name || "Unknown", 
+                      leg.route || "Unknown",
+                      leg.intermediateStops?.length || 0
+                    ]);
+                  } else if (leg.mode === "RAIL" || leg.mode === "SUBWAY" || leg.mode === "TRAM") {
+                    journeyData.push([
+                      "mrt", 
+                      leg.from?.name || "Unknown", 
+                      leg.to?.name || "Unknown", 
+                      leg.routeLongName || leg.route || "Unknown",
+                      leg.intermediateStops?.length || 0
+                    ]);
+                  }
+                });
+              } else {
+                console.log("No valid leg data in segment:", segment);
+              }
+            });
+          } else {
+            console.log("No route result or segments available:", routeResult);
+          }
+          
+          // Use the transport.js functions instead of the local ones
+          if (journeyData.length > 0) {
+            console.log("Starting journey with data:", journeyData);
+            loadTransportData(journeyData);
+            loadNextTransport();
+          } else {
+            console.log("No journey data available");
+          }
+        });
+        
+        routeResultsDropdown.addEventListener("click", (e) => e.stopPropagation());
+        
+        document.addEventListener("click", (e) => {
+          if (!searchContainer.contains(e.target)) {
+            dropdown.classList.remove("active");
+            locationsDropdown.classList.remove("active");
+            searchText.style.display = "";
+            validationNotification.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

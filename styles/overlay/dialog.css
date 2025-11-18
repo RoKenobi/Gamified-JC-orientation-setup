@@ -1,0 +1,36 @@
+@font-face { font-family: Ant_Party; src: url('../../assets/fonts/Ant_Party.ttf'); } 
+@font-face { font-family: Breadcrumbs_Flakery; src: url('../../assets/fonts/Breadcrumbs_Flakery.ttf'); }
+@font-face { font-family: Corvid_Conspirator; src: url('../../assets/fonts/Corvid_Conspirator.ttf'); }
+@font-face { font-family: Counting_Apple; src: url('../../assets/fonts/Counting_Apples.ttf'); }
+@font-face { font-family: Sol_Schori_Bold; src: url('../../assets/fonts/Sol_Schori_Bold.ttf'); } 
+@font-face { font-family: Sol_Schori; src: url('../../assets/fonts/Sol_Schori.ttf'); } 
+@font-face { font-family: Varnished; src: url('../../assets/fonts/Varnished.ttf'); } 
+
+div {
+    position: relative;
+}
+
+img {
+    position: fixed;
+    overflow: hidden;
+}
+
+#textBox {
+    font-family: Ant_Party, Arial;
+    position: absolute;
+    text-align: left;
+    overflow: scroll;
+    word-wrap: break-word;
+    box-sizing: border-box;
+    height: 100vh;
+    top: 25vh;
+    left: 6vw;
+    right: 6vw;
+    max-height: calc(100vh - 50vh);
+}
+
+#nextButton {
+    position: fixed;
+    bottom: 10%;
+    right: 8%;
+}

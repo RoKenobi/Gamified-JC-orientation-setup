@@ -1,0 +1,35 @@
+<link rel="stylesheet" type="text/css" href="../../styles/overlay/status.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<p id="statusChoose" style="display: none;">0</p>
+<div class="cover">
+    <div class="container">
+        <i id="closeMenu" class="fa fa-times closeButton"></i>
+        <h1>Status</h1>
+        <h2>Username: <label id="username"></label></h2>
+        <a id="logout" class="logout-link">Logout</a>
+    </div>
+</div>
+
+
+<script text="text/javascript" type="module">
+    import { getPlayer } from '../../services/PlayerDBService.js';
+    import { getCookieValue, clearSessionCookie } from '../../services/CookieService.js';
+
+    document.getElementById("username").innerHTML = getCookieValue("username");
+
+    document.getElementById('logout').addEventListener('click', function (event) {
+        event.preventDefault();
+        logout();
+    });
+
+    document.getElementById('closeMenu').addEventListener('click', function (event) {
+        document.getElementById("statusChoose").innerText = 2;
+    });
+
+    async function logout() {
+        clearSessionCookie();
+        document.getElementById("statusChoose").innerText = 2;
+    }
+</script>

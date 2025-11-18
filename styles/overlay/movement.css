@@ -1,0 +1,16 @@
+#movementD {
+    display: none;
+}
+
+div {
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+#action {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    margin-bottom: auto;
+}

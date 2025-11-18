@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="./styles/base.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <title>JAEasy</title>
+    </head>
+    <body>
+        <img class="potrait" id="warningCover" src="./assets/images/ui/CoverWarning.png" width="90%" heigth = "90%"/>
+
+        <div id="loginRegister" style="display: none;">
+            <object id="loginUI" data="./views/login/login.html" width="100%" height="100%"></object>
+            <object id="registerUI" data="./views/login/register.html" width="100%" height="100%" style="display:none;"></object>
+        </div>
+
+        <div id="gameplay">
+            <div id="overlayUI">
+                <div>
+                    <i id="statusButton" class="fa fa-bars" onclick="document.getElementById('statusUI').contentDocument.body.childNodes[0].innerText = 1"></i>
+                    <p id="statusChoose" style="display: none;">0</p>
+                    <object id="statusUI" data="./views/overlay/status.html" width="100%" height="100%"></object>
+                </div>
+
+                <button id="mapButton" style="position: absolute; left: 10px; top: 20px; padding: 5px 10px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; z-index: 2000;" onclick="toggleMap()"><i class="fa fa-map"></i> Map</button>
+                
+                <div id="mapOverlay" style="position: absolute; top: 50px; left: 10px; width: 40%; height: 40%; z-index: 1000; display: none;">
+                    <div id="map">
+                        <object id="mapSearch" data="./views/map/map.html" width="100%" height="100%"></object>
+                    </div>            
+                </div>
+
+                <div id="moveDiv">
+                    <object id="movementUI" data="./views/overlay/movement.html" width="100%" height="100%"></object>
+                    <object id="dialogUI" data="./views/overlay/dialog.html" width="90%"></object>
+                </div>
+
+            </div>
+            
+
+            <img id="playerImg" height="10%" style="z-index:20; top:5vh; left:5vw;"/>
+
+            <script>
+                // Global toggle map function
+                function toggleMap() {
+                    const mapOverlay = document.getElementById("mapOverlay");
+                    if (mapOverlay.style.display === "none" || mapOverlay.style.display === "") {
+                        mapOverlay.style.display = "block";
+                    } else {
+                        mapOverlay.style.display = "none";
+                    }
+                }
+            </script>
+
+            <script text="text/javascript" type="module">
+                import Player from './models/Player.js';
+                import { checkValidSessionCookie, getCookieValue } from './services/CookieService.js';
+                import { getPlayer } from './services/PlayerDBService.js';
+
+                let uiControl = 0; // 0 is movementUI, 1 is dialogUI
+
+                function uicheck() {
+                    if (uiControl == 0) {
+                        document.getElementById('movementUI').style.display = "block";
+                        document.getElementById('dialogUI').style.display = "none";
+                    } else if (uiControl == 1) {
+                        document.getElementById('movementUI').style.display = "none";
+                        document.getElementById('dialogUI').style.display = "block";
+                    }
+                }
+
+                function textBoxCheck() {
+                    if(document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText == "") uiControl = 0;
+                    else uiControl = 1; 
+                }
+
+                setInterval(uicheck, 100);
+                //setInterval(textBoxCheck, 100);
+
+                //  When warningOn is true, the screen is in potrait. Use this to check if you dont want anything to happen when the screen is potrait like movement
+                var warningOn = false;
+
+                // Name of the current map;
+                var curMap = "Main";
+
+                // Name of destination JC
+                var desJC = "RIJC"; // Default value
+                
+                // Stack of maps use for enter and exit
+                const mapStack = [];
+                const transportQueue = [];
+
+                import mapMain from './data/map/main.json' with {type : 'json'};
+
+                // Ensure the user is playing in landscape
+                function checkScreenSize() {
+                    const k = 1.2;
+                    if(window.innerWidth <= k*window.innerHeight) {
+                        document.getElementById("warningCover").style.display = "inline";
+                        warningOn = true;
+                    }
+                    else {
+                        document.getElementById("warningCover").style.display = "none";
+                        warningOn = false;
+                    }
+                }
+
+                // Load a map
+                function loadMap(mapID) {
+                    if ((mapID in mapMain) && (curMap != mapID)) {
+                        clearMapObj();
+                        document.body.style.backgroundImage = mapMain[mapID].image;
+                        curMap = mapID;
+                        loadMapObj(mapMain[mapID].obj);
+                    }
+                }
+
+                import mapObj from './data/map/obj.json' with {type : 'json'};
+                import jcGate from './data/map/jcGate.json' with {type : 'json'};
+                import jcInfo from './data/file/SchoolInfo.json' with {type : 'json'};
+                import jcSTM from './data/file/StudentTypeMessage.json' with {type : 'json'};
+                import NPC from './models/NPC.js';
+                import Inanimate from './models/Inanimate.js';
+
+                // Generate Map Object
+                const curMapObjID = [];
+                const curMapObj = [];
+
+                // Load Obj into map
+                function loadMapObj(objArr) {
+                    for(let x = 0; x < objArr.length; x++) {
+                        let objID = objArr[x];
+                        if((objID in mapObj) && !(objID in curMapObjID)) {
+                            var newObj;
+                            let spacing;
+                            switch(mapObj[objID].type) {
+                                case "student" : newObj = new NPC(objID, mapObj[objID].id); spacing = 2;
+                                    let mes = "";
+                                    let stames = jcSTM[mapObj[objID].data].Static;
+                                    let dynmes = jcSTM[mapObj[objID].data].Dynamic;
+                                    mes = mes.concat(stames[0]);
+                                    
+                                    for(let j = 0; j < dynmes.length; j++) {
+                                        if(Array.isArray(jcInfo[desJC][dynmes[j]])) {
+                                            mes = mes.concat(jcInfo[desJC][dynmes[j]][0]);
+                                            let k = 1
+                                            for(k = 1; k < jcInfo[desJC][dynmes[j]].length - 1; k++) {
+                                                mes = mes.concat(", ");
+                                                mes = mes.concat(jcInfo[desJC][dynmes[j]][k]);
+                                            }
+                                            mes = mes.concat(" and ");
+                                            mes = mes.concat(jcInfo[desJC][dynmes[j]][k]);
+                                        }
+                                        else mes = mes.concat(jcInfo[desJC][dynmes[j]]);
+                                        mes = mes.concat(stames[j+1]);
+                                    }
+                                    newObj.addMessage(0, mes);
+                                    console.log(mes);
+                                break;
+                                case "npc" : newObj = new NPC(objID, mapObj[objID].id); spacing = 2;
+                                    newObj.addMessage(0, mapObj[objID].data);
+                                break;
+                                case "computer" :
+                                case "transport"   : newObj = new Inanimate(objID); spacing = 2;
+                                break;
+                                case "schoolenter" :
+                                case "enter":
+                                case "exit" :
+                                case "gate" :
+                                case "deco" : newObj = new Inanimate(objID); spacing = 0;
+                                break;
+                            }
+                            newObj.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                            //check if obj is allowed to be placed
+                            for(let y = 0; y < curMapObj.length; y++) {
+                                let spacing2;
+                                    switch(mapObj[curMapObjID[y]].type) {
+                                    case "student" :
+                                    case "transport"   :
+                                    case "computer" :
+                                    case "npc" : spacing2 = 2;
+                                    break;
+                                    case "schoolenter" :
+                                    case "enter":
+                                    case "exit" :
+                                    case "gate" :
+                                    case "deco" : spacing2 = 0;
+                                }
+
+                                spacing = Math.min(spacing, spacing2);
+                                let dx = Math.abs(newObj.getXPos() - curMapObj[y].getXPos());
+                                let dy = Math.abs(newObj.getYPos() - curMapObj[y].getYPos());
+                                if(dx <= spacing && dy <= spacing) curMapObj = null;
+
+                            }
+
+                            if(curMapObj == null) {
+                                console.log("position not allowed");
+                                continue;
+                            }
+
+                            curMapObj.push(newObj);
+                            curMapObjID.push(objID);
+                            
+                            var newImgObj = document.createElement("IMG");
+                            newImgObj.setAttribute("id", objID);
+                            newImgObj.setAttribute("height", "10%");
+                            document.getElementById("gameplay").appendChild(newImgObj);
+                            document.getElementById(objID).style = `z-index:10;top:${newObj.getYAxis()}px;left:${newObj.getXAxis()}px;`;
+                            document.getElementById(objID).src = newObj.getIdle();
+                        }
+                    }
+                }
+
+                // Remove Obj from map
+                function clearMapObj() {
+                    while(curMapObj.length > 0) curMapObj.pop();
+                    while(curMapObjID.length > 0) {
+                        
+                        let toRemove = curMapObjID.pop();
+                        document.getElementById("gameplay").removeChild(document.getElementById(toRemove));
+                    }
+                }
+
+                // load the transport data each array in the input have the following format [transport type(mrt/bus), starting point, ending point, bus/mrt name, number of stops] eg ["mrt", "Tampines", "Pioneer", "East West Line", 24]
+                function loadTrasportData(data) {
+                    while (transportQueue.length > 0) transportQueue.pop();
+                    for(let i = 0; i < data.length; i++) {
+                        transportQueue.push(data[i]);
+                    }
+                    // Check if the last element is already school
+                    const lastItem = data[data.length - 1];
+                    if (!lastItem || lastItem[0] !== "school") {
+                        transportQueue.push(["school"]);
+                    }
+                    console.log("Transport queue loaded:", transportQueue);
+                }
+
+                function loadNextTransport() {
+                    console.log("Loading next transport:", transportQueue[0]);
+                    
+                    if(!transportQueue || transportQueue.length === 0) {
+                        console.log("No transport data in queue");
+                        return;
+                    }
+                    
+                    if(transportQueue[0][0] == "school") {
+                        console.log("Going to school:", desJC);
+                        user.setXPos(jcGate[desJC][1], document.getElementById("gameplay").clientWidth);
+                        user.setYPos(jcGate[desJC][2],document.getElementById("overlayUI").clientHeight);
+                        user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                        document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                        loadMap(jcGate[desJC][0]);
+                        //reach school dialouge
+                        uiControl = 1
+                        document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = `You have reached ${jcInfo[desJC].FullName}`;
+                        transportQueue.shift();
+                        
+                        // Keep dialog for a few seconds then clear
+                        setTimeout(() => {
+                            document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = "";
+                            uiControl = 0;
+                        }, 1000);
+                        return;
+                    }
+                    else if(transportQueue[0][0] == "bus") {
+                        console.log("Taking bus:", transportQueue[0]);
+                        user.setXPos(8, document.getElementById("gameplay").clientWidth);
+                        user.setYPos(1,document.getElementById("overlayUI").clientHeight);
+                        user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                        document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                        loadMap("Bus");
+                        //bus dialouge
+                        uiControl = 1;
+                        document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = `After riding bus ${transportQueue[0][3]} from ${transportQueue[0][1]} for ${transportQueue[0][4]} stops, we have finally arrive at ${transportQueue[0][2]}`;
+                        transportQueue.shift();
+                        
+                        // Automatically proceed to next transport after delay
+                        if(transportQueue.length > 0) {
+                            setTimeout(() => {
+                                // Clear dialogue before proceeding
+                                document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = "";
+                                setTimeout(() => loadNextTransport(), 200);
+                            }, 1000);
+                        }
+                        return;
+                    }
+                    else if(transportQueue[0][0] == "mrt") {
+                        console.log("Taking MRT:", transportQueue[0]);
+                        user.setXPos(9, document.getElementById("gameplay").clientWidth);
+                        user.setYPos(1,document.getElementById("overlayUI").clientHeight);
+                        user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                        document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;       
+                        loadMap("MRT");
+                        //mrt dialouge
+                        uiControl = 1;
+                        document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = `After taking the ${transportQueue[0][3]} from ${transportQueue[0][1]} for ${transportQueue[0][4]} stops, we have finally arrive at ${transportQueue[0][2]}`;
+                        transportQueue.shift();
+                        
+                        // Automatically proceed to next transport after delay
+                        if(transportQueue.length > 0) {
+                            setTimeout(() => {
+                                // Clear dialogue before proceeding
+                                document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = "";
+                                setTimeout(() => loadNextTransport(), 200);
+                            }, 1000);
+                        }
+                        return;
+                    } else {
+                        console.warn("Unknown transport type:", transportQueue[0]);
+                        transportQueue.shift();
+                        if(transportQueue.length > 0) {
+                            loadNextTransport();
+                        }
+                    }
+                }
+
+                // Interact button
+                async function interact() {
+                    if(document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText != "") {
+                        document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = "";
+                        return;
+                    }
+
+
+                    for(let x = 0; x < curMapObj.length; x++) {
+                        if(mapObj[curMapObjID[x]].type == "deco") continue;
+                        let spacing;
+                        switch (mapObj[curMapObjID[x]].type) {
+                            case "student" :
+                            case "transport" :
+                            case "computer" :
+                            case "npc" : spacing = 1;
+                            break;
+                            case "schoolenter" :
+                            case "enter":
+                            case "exit" :
+                            case "gate" : spacing = 0;
+
+                        }
+                        
+                        let dx = Math.abs(user.getXPos() - curMapObj[x].getXPos());
+                        let dy = Math.abs(user.getYPos() - curMapObj[x].getYPos());
+
+                        if(dx > spacing || dy > spacing) continue;
+                        
+                        //switch case for individual map type
+                        switch (mapObj[curMapObjID[x]].type) {
+                            case "student" : //dialogue here
+                            case "npc" :
+                                document.getElementById("dialogUI").contentDocument.body.children[1].children[1].children[0].children[0].innerText = curMapObj[x].getMessages()[0]["Data"];
+                                break;
+                            case "computer" :
+                                //get map data and go to school
+                                break;
+                            case "deco" :
+                            break;
+                            case "transport" :
+                                loadNextTransport();
+                                break;
+                            case "schoolenter" :
+                            case "enter": {
+                                let preMap = [];
+                                preMap.push(curMap);
+                                preMap.push(user.getXPos());
+                                preMap.push(user.getYPos());
+                                mapStack.push(preMap);
+                            }
+                            case "gate" :  {
+                                if (mapObj[curMapObjID[x]].type == "schoolenter") {
+                                    user.setXPos(jcGate[desJC][1], document.getElementById("gameplay").clientWidth);
+                                    user.setYPos(jcGate[desJC][2],document.getElementById("overlayUI").clientHeight);
+                                    user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                                    document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                                    loadMap(jcGate[desJC][0]);
+                                }
+                                else {
+                                    user.setXPos(mapObj[curMapObjID[x]].data[1], document.getElementById("gameplay").clientWidth);
+                                    user.setYPos(mapObj[curMapObjID[x]].data[2],document.getElementById("overlayUI").clientHeight);
+                                    user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                                    document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                                    loadMap(mapObj[curMapObjID[x]].data[0]);
+                                }
+                                sleep(500);
+                            }
+                            return;
+                            case "exit" : {
+                                if(mapStack.length == 0) break;
+                                let preMap = mapStack.pop();
+                                user.setXPos(preMap[1], document.getElementById("gameplay").clientWidth);
+                                user.setYPos(preMap[2],document.getElementById("overlayUI").clientHeight);
+                                user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                                document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                                loadMap(preMap[0]);
+                                sleep(500);
+                            }
+                            return;
+                        }
+                    }
+                }
+
+                window.addEventListener("resize", checkScreenSize);
+
+                let movementD = 0;
+                const movementSpeed = 1;
+                var user = new Player((new Date()).getDate(), "Placeholder", "Male");
+                
+                function initialization() {
+                    checkCookieSession();
+                    checkScreenSize();
+                    loadMap("Bedroom");
+                    uicheck();
+
+                    setReadyListener();
+                    document.getElementById("statusChoose").innerText = 2;
+                    document.getElementById("loginRegister").style.display = "inline";
+                    document.getElementById("gameplay").style.display = "none";
+
+                    //test transport
+                    //loadTrasportData([["bus"], ["mrt"]]);
+                    //loadNextTransport();
+                    
+                    function setReadyListener() {
+                        const readyListener = () => {
+                            movementD = document.getElementById("movementUI").contentDocument.body.childNodes[0].innerText;
+                            movementAction(movementD);
+                            document.getElementById("movementUI").contentDocument.body.childNodes[0].innerText = 0;
+
+                            checkPageOption();
+                        };
+
+                        setInterval(readyListener, 200);
+                    }
+                }
+
+                // Make the character move and change the animation to match
+                async function movementAction(movementD) {
+                    if(warningOn) return;
+
+                    let startX = user.getXAxis();
+                    let startY = user.getYAxis();
+                    if (movementD == 0) {
+                        document.getElementById("playerImg").src = user.getIdle();
+                        document.getElementById("playerImg").style = `z-index:20;top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                    }
+                    else if (movementD == 1) {
+                        document.getElementById("playerImg").src = user.getLeftMoveAsset();
+                        user.setXPos(user.getXPos() - movementSpeed, document.getElementById("gameplay").clientWidth);
+                        //document.getElementById("playerImg").style = `top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                       await movementAnimation(document.getElementById("playerImg"), startX, startY, user.getXAxis(), user.getYAxis());
+                    }
+                    else if (movementD == 2) {
+                        document.getElementById("playerImg").src = user.getRightMoveAsset();
+                        user.setXPos(user.getXPos() + movementSpeed, document.getElementById("gameplay").clientWidth);
+                        //document.getElementById("playerImg").style = `top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                        await movementAnimation(document.getElementById("playerImg"), startX, startY, user.getXAxis(), user.getYAxis());
+                    }
+                    else if (movementD == 3) {
+                        document.getElementById("playerImg").src = user.getUpMoveAsset();
+                        user.setYPos(user.getYPos() - movementSpeed, document.getElementById("overlayUI").clientHeight);
+                        //document.getElementById("playerImg").style = `top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                        await movementAnimation(document.getElementById("playerImg"), startX, startY, user.getXAxis(), user.getYAxis());
+                    }
+                    else if (movementD == 4) {
+                        document.getElementById("playerImg").src = user.getDownMoveAsset();
+                        user.setYPos(user.getYPos() + movementSpeed, document.getElementById("overlayUI").clientHeight);
+                        //document.getElementById("playerImg").style = `top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                        await movementAnimation(document.getElementById("playerImg"), startX, startY, user.getXAxis(), user.getYAxis());
+                    }
+                    else if (movementD == 5) await interact();
+                }
+
+                // Setup message event listener for communication with the map iframe
+                window.addEventListener('message', function(event) {
+                    if (event.data && event.data.type === 'startJourney') {
+                        console.log("Received journey data from map:", event.data.journeyData);
+                        try {
+                            // Set destination JC from the message if available
+                            if (event.data.jcDestination) {
+                                desJC = event.data.jcDestination;
+                                console.log("Setting destination JC to:", desJC);
+                            }
+                            
+                            if (event.data.journeyData && event.data.journeyData.length > 0) {
+                                // Add school as the final destination
+                                const journeyData = [...event.data.journeyData];
+                                // Adding school destination - make sure array format matches what loadTrasportData expects
+                                journeyData.push(["school"]);
+                                
+                                console.log("Final journey data with school:", journeyData);
+                                
+                                // Use the transport functions
+                                loadTrasportData(journeyData);
+                                
+                                // Set a timeout to ensure the data is processed before starting transport
+                                setTimeout(() => {
+                                    console.log("Starting transport journey");
+                                    loadNextTransport();
+                                }, 100);
+                            }
+                        } catch (e) {
+                            console.error("Error processing journey data:", e);
+                        }
+                    }
+                }, false);
+
+                // Animate character movement
+                async function movementAnimation(element, startX, startY, endX, endY) {
+                    let norDX = Math.abs((endX - startX)/element.clientWidth);
+                    let norDY = Math.abs((endY - startY)/element.clientHeight);
+                    let time = Math.ceil(Math.max(norDX,norDY));
+                    let dx = (endX - startX)/(time*10);
+                    let dy = (endY - startY)/(time*10);
+                    let curx = startX;
+                    let cury = startY;
+
+                    for(let i = 0; i < time; i++) {
+                        for(let j = 0; j < 10; j++) {
+                            curx += dx;
+                            cury += dy;
+                            element.style = `z-index:20;top:${cury}px; left:${curx}px;`;
+                            await sleep(10);
+                        }
+                    }
+                }
+
+                // To switch between login and game
+                async function checkCookieSession() {
+                    if (getCookieValue("username") != null) {
+                        let playerData = await getPlayer(getCookieValue("username"));
+
+                        if (checkValidSessionCookie(playerData["name"], playerData["_rid"])) {
+                            document.getElementById("loginRegister").style.display = "none";
+                            document.getElementById("gameplay").style.display = "inline";
+
+                            user = new Player(playerData["_rid"], playerData["name"], playerData["gender"]);
+                            return;
+                        }
+                    }
+
+                    document.getElementById("loginRegister").style.display = "inline";
+                    document.getElementById("gameplay").style.display = "none";
+                }
+
+                // Change login/register screen
+                function checkPageOption() {
+                    try {
+                        let registerChoose = document.getElementById("loginUI").contentDocument.body.childNodes[0].innerText;
+                        if (registerChoose == 1) {
+                            document.getElementById("loginUI").style.display = "none";
+                            document.getElementById("registerUI").style.display = "inline";
+                            document.getElementById("loginUI").contentDocument.body.childNodes[0].innerText = 0;
+                        } else if (registerChoose == 2) {
+                            checkCookieSession();
+                            document.getElementById("loginUI").contentDocument.body.childNodes[0].innerText = 0;
+                        }
+                    } catch {}
+
+                    try {
+                        let loginChoose = document.getElementById("registerUI").contentDocument.body.childNodes[0].innerText;
+                        if (loginChoose == 1) {
+                            document.getElementById("loginUI").style.display = "inline";
+                            document.getElementById("registerUI").style.display = "none";
+                            document.getElementById("registerUI").contentDocument.body.childNodes[0].innerText = 0;
+                        }
+                    } catch {}
+
+                    try {
+                        let startStatus = document.getElementById("statusChoose").innerText;
+                        let statusChoose = document.getElementById("statusUI").contentDocument.body.childNodes[0].innerText;
+
+                        // To remove the status screen at the start
+                        if (startStatus == 2) {
+                            statusChoose = startStatus;
+                            document.getElementById("statusChoose").innerText = 0;
+                        }
+
+                        if (statusChoose == 1) {
+                            document.getElementById("statusUI").style.display = "flex";
+                            document.getElementById("statusUI").contentDocument.body.childNodes[0].innerText = 0;
+                        } else if (statusChoose == 2) {
+                            document.getElementById("statusUI").style.display = "none";
+                            document.getElementById("statusUI").contentDocument.body.childNodes[0].innerText = 0;
+
+                            checkCookieSession();
+                        }
+                    } catch {}
+                }
+
+                // Sleep function
+                function sleep(time) {
+                     return new Promise((resolve) => setTimeout(resolve, time));
+                }
+
+                // Update position of object when window size change
+                window.onload = initialization;
+                window.addEventListener("resize", function(){
+                    user.updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                    document.getElementById("playerImg").style = `top:${user.getYAxis()}px; left:${user.getXAxis()}px;`;
+                    for(let x = 0; x < curMapObj.length; x++) {
+                        curMapObj[x].updateAxis(document.getElementById("overlayUI").clientHeight, document.getElementById("gameplay").clientWidth);
+                        document.getElementById(curMapObj[x].getID()).style = `top:${curMapObj[x].getYAxis()}px; left:${curMapObj[x].getXAxis()}px;`;
+                    }
+                });
+
+                // Listen for when map iframe loads to get JC keywords
+                document.getElementById("mapSearch").addEventListener('load', function() {
+                    console.log("Map iframe loaded, ready to receive destination JC from search");
+                });
+            </script>
+        </div>
+    </body>
+</html>

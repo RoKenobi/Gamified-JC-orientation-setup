@@ -1,0 +1,26 @@
+{
+    "GGI" : {
+        "Static" : ["Welcome to ", "! I'm your virtual guide. What would you like to know about our school? You can explore around ask about our history, academic programs, CCAs,or entry requirements!"],
+        "Dynamic" : ["FullName"]
+    },
+
+    "SH" : {
+        "Static" : ["Our school was established in ", ", and we are proud to be a ", ".Over the years, we've built a strong reputation for excellence in both academics and student life!"],
+        "Dynamic" : ["YearCreated", "TypeOfSchool"]
+    },
+
+    "APCOP" : {
+        "Static" : ["At ", ", we offer a wide range of subjects,including ", ". Our cut-off point for theScience stream is ", ", while the Arts stream requires a minimum of ", "."],
+        "Dynamic" : ["FullName", "SubjectOffered", "ScienceCutOffPoint", "ArtCutOffPoint"]
+    },
+
+    "CCA" : {
+        "Static" : ["Life at ", " is never boring! We have vibrant CCAs such as ", ". Whether you're intosports, performing arts, or academic clubs, there's something for everyone!"],
+        "Dynamic" : ["FullName", "CCAOffered"]
+    },
+
+    "SPS" : {
+        "Static" : ["We're proud to offer programs and scholarships like ", ". These give students hands-on learning experiences andincredible opportunities in these specialized fields."],
+        "Dynamic" : ["MOEProgramme"]
+    }
+}

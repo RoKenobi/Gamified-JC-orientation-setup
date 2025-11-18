@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bookmark Menu Example</title>
+  <link rel="stylesheet" href="bookmarks.css">
+</head>
+<body>
+
+  <h2>School: NTU</h2>
+  <button id="bookmarkBtn">Bookmark</button>
+
+  <h2>School: NUS</h2>
+  <button id="bookmarkBtn2">Bookmark</button>
+
+  <hr>
+
+  <div class="menu-container">
+    <button id="viewBookmarksBtn">View Bookmarks</button>
+    <ul id="bookmarkList" class="menu hidden"></ul>
+  </div>
+
+  <script>
+    const bookmarks = new Set();
+
+    const btn1 = document.getElementById("bookmarkBtn");
+    const btn2 = document.getElementById("bookmarkBtn2");
+    const viewBtn = document.getElementById("viewBookmarksBtn");
+    const list = document.getElementById("bookmarkList");
+
+    const toggleBookmark = (schoolName, button) => {
+      if (bookmarks.has(schoolName)) {
+        bookmarks.delete(schoolName);
+        button.textContent = "Bookmark";
+        alert(`Removed: ${schoolName}`);
+      } else {
+        bookmarks.add(schoolName);
+        button.textContent = "Unbookmark";
+        alert(`Bookmarked: ${schoolName}`);
+      }
+    };
+
+    btn1.addEventListener("click", () => {
+      toggleBookmark("NTU", btn1);
+    });
+
+    btn2.addEventListener("click", () => {
+      toggleBookmark("NUS", btn2);
+    });
+
+    viewBtn.addEventListener("click", () => {
+      list.innerHTML = "";
+      if (bookmarks.size === 0) {
+        list.innerHTML = "<li>No bookmarks yet.</li>";
+      } else {
+        bookmarks.forEach(school => {
+          const li = document.createElement("li");
+          li.textContent = school;
+          list.appendChild(li);
+        });
+      }
+      list.classList.toggle("hidden");
+    });
+  </script>
+
+</body>
+</html>

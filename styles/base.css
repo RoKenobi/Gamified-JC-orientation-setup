@@ -1,0 +1,117 @@
+html, body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    /*
+    background-color: white;
+    margin: 5%;
+    overflow: hidden;
+    */
+
+    /*I am using this is see how the asserts will look */
+    background-image: url('../assets/images/jc/JC2Out.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    background-size: cover;
+    image-rendering: pixelated; /*Please is pixelated for imaage rendering for pixel arts*/
+
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    overflow: hidden;
+}
+
+#gameplay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+#overlayUI {
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    align-items: flex-end;
+}
+
+#moveDiv {
+    height: 90%;
+    width: 100%;
+    transform: translateY(60%);
+}
+
+img {
+    margin: 5%;
+    position: absolute;
+    top: 5vh;
+    left: 5vw;
+    z-index: -1;
+}
+
+#playerImg {
+    top: 0vh;
+    left: 0vw;
+}
+
+#warningCover {
+    z-index: 100;
+}
+
+.potrait {
+    object-fit: contain;
+    width: 90%;
+    height: 90%;
+}
+
+#loginRegister {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#loginUI, #registerUI {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#statusButton {
+    position: absolute;
+    display: inline-block;
+    height: 100%;
+    width: 100%;
+    margin-left: 93%;
+    margin-top: 1%;
+    color: chocolate;
+    font-size: 3.5em;
+}
+
+#statusUI {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 200;
+}
+
+#map {
+    z-index: 100;
+    height: 800px;
+    position: relative;
+}

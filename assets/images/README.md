@@ -1,0 +1,1 @@
+Keep all images used in the website here

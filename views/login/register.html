@@ -1,0 +1,103 @@
+<link rel="stylesheet" type="text/css" href="../../styles/login/register.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+
+<p id="loginChoose" style="display: none;">0</p>
+<div class="cover">
+    <div class="container">
+        <h1>JAEASY</h1>
+        <h2>Sign Up</h2>
+        <form id="registerForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+
+            <label for="gender">Gender</label>
+            <div class="genderDiv">
+                <label class="radioBorder" id="MaleDiv">
+                    <input type="radio" name="gender" value="Male" required/>
+                    <div class="playerImg">
+                        <img id="maleIdle" src="../../assets/images/gender/male.png" width="40vw"/>
+                        Male
+                    </div>
+                </label>
+
+                <label class="radioBorder" id="FemaleDiv">
+                    <input type="radio" name="gender" value="Female"/>
+                    <div class="playerImg">
+                        <img id="femaleIdle" src="../../assets/images/gender/female.png" width="40vw"/>
+                        Female
+                    </div>
+                </label>
+            </div>
+
+            <input type="submit" value="Register">
+        </form>
+        <p>Already have an account? <a onclick=login() class="login-link">Login</a></p>
+    </div>
+</div>
+
+<script text="text/javascript" type="module">
+    import playerJson from '../../data/file/Player.json' with {type : 'json'};
+    import { getPlayer, createPlayer } from '../../services/PlayerDBService.js';
+    import { hashPassword } from '../../utils/Password.js';
+
+    document.getElementById("maleIdle").src = "../../" + playerJson.Male["IdleAni"];
+    document.getElementById("femaleIdle").src = "../../" + playerJson.Female["IdleAni"];
+
+    let genderRadio = "Male";
+    var radios = document.forms["registerForm"].elements["gender"];
+    for(var i = 0, max = radios.length; i < max; i++) {
+        radios[i].onclick = function() {
+            genderRadio = this.value;
+
+            document.getElementById("MaleDiv").style.backgroundColor = "";
+            document.getElementById("FemaleDiv").style.backgroundColor = "";
+            document.getElementById(this.value + "Div").style.backgroundColor = "orange";
+        }
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+        }
+
+        registerAccount();
+    });
+
+    async function registerAccount() {
+        const exist = await getPlayer(document.getElementById('username').value);
+
+        // Happens when key is wrong
+        if (exist["code"] == "Unauthorized") {
+            alert('An error has occured. Please contact the administrator.');
+            return;
+        }
+
+        // Happens when username already exist
+        if (exist["code"] != "NotFound") {
+            alert('Username already in use. Choose a different username');
+            return;
+        }
+
+        await createPlayer(document.getElementById('username').value, document.getElementById('username').value, hashPassword(document.getElementById('password').value), genderRadio, new Array());
+
+        alert('Registration successful! Redirecting to login...');
+        login();
+    }
+</script>
+
+<script text="text/javascript">
+    function login() {
+        document.getElementById("loginChoose").innerText = 1;
+    }
+</script>

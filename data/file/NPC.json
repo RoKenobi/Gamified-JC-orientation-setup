@@ -1,0 +1,344 @@
+{
+    "Boy1": {
+        "IdleAni": "./assets/images/npc/Boy1.gif",
+        "IdlePng": "./assets/images/npc/Boy1.png"
+    },
+    "Boy2": {
+        "IdleAni": "./assets/images/npc/Boy2.gif",
+        "IdlePng": "./assets/images/npc/Boy2.png"
+    },
+    "Boy3": {
+        "IdleAni": "./assets/images/npc/Boy3.gif",
+        "IdlePng": "./assets/images/npc/Boy3.png"
+    },
+    "Boy4": {
+        "IdleAni": "./assets/images/npc/Boy4.gif",
+        "IdlePng": "./assets/images/npc/Boy4.png"
+    },
+    "Boy5": {
+        "IdleAni": "./assets/images/npc/Boy5.gif",
+        "IdlePng": "./assets/images/npc/Boy5.png"
+    },
+    "Girl1": {
+        "IdleAni": "./assets/images/npc/Girl1.gif",
+        "IdlePng": "./assets/images/npc/Girl1.png"
+    },
+    "Girl2": {
+        "IdleAni": "./assets/images/npc/Girl2.gif",
+        "IdlePng": "./assets/images/npc/Girl2.png"
+    },
+
+
+
+    "testNPCA" : {
+        "IdleAni" : "./assets/images/test/testNPCA.png",
+        "Idlepng" : "./assets/images/test/testNPCA.png",
+        "x"     : 1,
+        "y"     : 1
+    },
+
+    "testNPCB" : {
+        "IdleAni" : "./assets/images/test/testNPCB.png",
+        "Idlepng" : "./assets/images/test/testNPCB.png",
+        "x"     : 1,
+        "y"     : 4
+    },
+
+    "testStuA" : {
+        "IdleAni" : "./assets/images/test/testNPCA.png",
+        "Idlepng" : "./assets/images/test/testNPCA.png",
+        "x"     : 1,
+        "y"     : 7
+    },
+
+    "testStuB" : {
+        "IdleAni" : "./assets/images/test/testNPCB.png",
+        "Idlepng" : "./assets/images/test/testNPCB.png",
+        "x"     : 1,
+        "y"     : 10
+    },
+    "ASJC_Teacher1" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "ASJC_Teacher2" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Teacher2.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Teacher2.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "ASJC_Student1" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Student1.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Student1.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "ASJC_Student2" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Student2.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Student2.png",
+        "x"     : 2,
+        "y"     : 9
+    },
+    "ASJC_Student3" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Student3.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Student3.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "ASJC_Student4" : {
+        "IdleAni" : "./assets/images/npc/ASJC_Student4.png",
+        "Idlepng" : "./assets/images/npc/ASJC_Student4.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "ASJC_MaleCoach" : {
+        "IdleAni" : "./assets/images/npc/ASJC_MaleCoach.png",
+        "Idlepng" : "./assets/images/npc/ASJC_MaleCoach.png",
+        "x"     : 4,
+        "y"     : 6
+    },
+    "ASJC_FemaleCoach" : {
+        "IdleAni" : "./assets/images/npc/ASJC_FemaleCoach.png",
+        "Idlepng" : "./assets/images/npc/ASJC_FemaleCoach.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "JPJC_Teacher1" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "JPJC_Teacher2" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Teacher2.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Teacher2.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "JPJC_Student1" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Student1.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Student1.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "JPJC_Student2" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Student2.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Student2.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "JPJC_Student3" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Student3.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Student3.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "JPJC_Student4" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Student4.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Student4.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "JPJC_DramaT" : {
+        "IdleAni" : "./assets/images/npc/JPJC_DramaT.png",
+        "Idlepng" : "./assets/images/npc/JPJC_DramaT.png",
+        "x"     : 4,
+        "y"     : 6
+    },
+    "JPJC_RunCoach" : {
+        "IdleAni" : "./assets/images/npc/JPJC_RunCoach.png",
+        "Idlepng" : "./assets/images/npc/JPJC_RunCoach.png",
+        "x"     : 3,
+        "y"     : 5
+    },
+    "JPJC_Reception" : {
+        "IdleAni" : "./assets/images/npc/JPJC_Reception.png",
+        "Idlepng" : "./assets/images/npc/JPJC_Reception.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+    "MIJC_Teacher1" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "MIJC_Teacher2" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Teacher2.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Teacher2.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "MIJC_Student1" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Student1.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Student1.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "MIJC_Student2" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Student2.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Student2.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "MIJC_Student3" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Student3.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Student3.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "MIJC_Student4" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Student4.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Student4.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "MIJC_Chef" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Chef.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Chef.png",
+        "x"     : 4,
+        "y"     : 6
+    },
+    "MIJC_RunCoach" : {
+        "IdleAni" : "./assets/images/npc/MIJC_RunCoach.png",
+        "Idlepng" : "./assets/images/npc/MIJC_RunCoach.png",
+        "x"     : 3,
+        "y"     : 5
+    },
+    "MIJC_TennisCoach" : {
+        "IdleAni" : "./assets/images/npc/MIJC_TennisCoach.png",
+        "Idlepng" : "./assets/images/npc/MIJC_TennisCoach.png",
+        "x"     : 3,
+        "y"     : 5
+    },
+    "MIJC_Reception" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Reception.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Reception.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+    "MIJC_Principal" : {
+        "IdleAni" : "./assets/images/npc/MIJC_Principal.png",
+        "Idlepng" : "./assets/images/npc/MIJC_Principal.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+
+    "NJC_Teacher1" : {
+        "IdleAni" : "./assets/images/npc/NJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/NJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "NJC_Teacher2" : {
+        "IdleAni" : "./assets/images/npc/NJC_Teacher2.png",
+        "Idlepng" : "./assets/images/npc/NJC_Teacher2.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "NJC_Student1" : {
+        "IdleAni" : "./assets/images/npc/NJC_Student1.png",
+        "Idlepng" : "./assets/images/npc/NJC_Student1.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "NJC_Student2" : {
+        "IdleAni" : "./assets/images/npc/NJC_Student2.png",
+        "Idlepng" : "./assets/images/npc/NJC_Student2.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "NJC_Student3" : {
+        "IdleAni" : "./assets/images/npc/NJC_Student3.png",
+        "Idlepng" : "./assets/images/npc/NJC_Student3.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "NJC_Student4" : {
+        "IdleAni" : "./assets/images/npc/NJC_Student4.png",
+        "Idlepng" : "./assets/images/npc/NJC_Student4.png",
+        "x"     : 2,
+        "y"     : 11
+    },
+    "NJC_Music" : {
+        "IdleAni" : "./assets/images/npc/NJC_Music.png",
+        "Idlepng" : "./assets/images/npc/NJC_Music.png",
+        "x"     : 4,
+        "y"     : 6
+    },
+    "NJC_RunCoach" : {
+        "IdleAni" : "./assets/images/npc/NJC_RunCoach.png",
+        "Idlepng" : "./assets/images/npc/NJC_RunCoach.png",
+        "x"     : 3,
+        "y"     : 5
+    },
+    "NJC_Reception" : {
+        "IdleAni" : "./assets/images/npc/NJC_Reception.png",
+        "Idlepng" : "./assets/images/npc/NJC_Reception.png",
+        "x"     : 15,
+        "y"     : 5
+    },
+    "NJC_Principal" : {
+        "IdleAni" : "./assets/images/npc/NJC_Principal.png",
+        "Idlepng" : "./assets/images/npc/NJC_Principal.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+    "RIJC_Teacher1" : {
+        "IdleAni" : "./assets/images/npc/RIJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/RIJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "RIJC_Teacher2" : {
+        "IdleAni" : "./assets/images/npc/RIJC_Teacher1.png",
+        "Idlepng" : "./assets/images/npc/RIJC_Teacher1.png",
+        "x"     : 4,
+        "y"     : 1
+    },
+    "RIJC_Student1" : {
+        "IdleAni" : "./assets/images/npc/RIJC_Student1.png",
+        "Idlepng" : "./assets/images/npc/RIJC_Student1.png",
+        "x"     : 12,
+        "y"     : 11
+    },
+    "RIJC_Student2" : {
+        "IdleAni" : "./assets/images/npc/RIJC_Student2.png",
+        "Idlepng" : "./assets/images/npc/RIJC_Student2.png",
+        "x"     : 7,
+        "y"     : 11
+    },
+    "RIJC_ComputerT" : {
+        "IdleAni" : "./assets/images/npc/RIJC_ComputerT.png",
+        "Idlepng" : "./assets/images/npc/RIJC_ComputerT.png",
+        "x"     : 4,
+        "y"     : 6
+    },
+    "NJC_DebateT" : {
+        "IdleAni" : "./assets/images/npc/RIJC_DebateT.png",
+        "Idlepng" : "./assets/images/npc/RIJC_DebateT.png",
+        "x"     : 3,
+        "y"     : 5
+    },
+    "RIJC_ScienceT" : {
+        "IdleAni" : "./assets/images/npc/RIJC_ScienceT.png",
+        "Idlepng" : "./assets/images/npc/RIJC_ScienceT.png",
+        "x"     : 5,
+        "y"     : 5
+    },
+    "RIJC_Principal" : {
+        "IdleAni" : "./assets/images/npc/RIJC_Principal.png",
+        "Idlepng" : "./assets/images/npc/RIJC_Principal.png",
+        "x"     : 2,
+        "y"     : 4
+    },
+    "RIJC_SwimmingC" : {
+        "IdleAni" : "./assets/images/npc/RIJC_SwimmingC.png",
+        "Idlepng" : "./assets/images/npc/RIJC_SwimmingC.png",
+        "x"     : 6,
+        "y"     : 5
+    }
+
+}

@@ -1,0 +1,42 @@
+<link rel="stylesheet" type="text/css" href="../../styles/overlay/dialog.css">
+
+<p id="textBoxtext" style = "display:none;"></p>
+<div>
+    <img id="dialogBox" src="" width="98%">
+    
+    <div id="textBox">
+        <div>
+            <div id="questionText">
+                
+            </div>
+
+            <div id="optionText">
+    
+            </div>
+        </div>
+
+        <div onclick=clickNext() id="nextButton">
+            Next
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import overlayFileJson from '../../data/file/Overlay.json' with { type: 'json' };
+    document.getElementById("dialogBox").src = overlayFileJson.Dialog;
+</script>
+
+<script text="text/javascript">
+    document.getElementById('nextButton').style.display = 'block';
+
+    // Import data from json
+    // import data from blablabla
+    // if there are data.JC1['dialog1']['options']
+    // document.getElementById('optionText').innerHTML = data.JC1['dialog1']['options'].map((option) => {
+    //     return `<li>${option}</li>`;
+    // }).join('');
+
+    function clickNext() {
+        // Move to next dialog
+    }
+</script>

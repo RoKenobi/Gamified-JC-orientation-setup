@@ -1,0 +1,7 @@
+{
+    "ASJC"  : ["ASJC_Campus", 0, 0],
+    "JPJC"  : ["JPJC_Campus", 0, 0],
+    "MIJC"   : ["MIJC_Campus", 0, 0],
+    "NJC"   : ["NJC_Campus", 0, 0],
+    "RIJC"   : ["RIJC_Campus", 0, 0]
+}

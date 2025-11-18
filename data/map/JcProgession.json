@@ -1,0 +1,65 @@
+{
+    "JCs": {
+        "ASJC": [
+            {"id": "ASJC_Campus", "next": "ASJC_Library", "exit_sign": true},
+            {"id": "ASJC_Library", "next": "ASJC_Hallway", "exit_sign": true},
+            {"id": "ASJC_Hallway", "next": "ASJC_Classroom", "exit_sign": true},
+            {"id": "ASJC_Classroom", "next": "ASJC_ComputerLab", "exit_sign": true,"exit_position": {"x": "88%", "y": "75%"}},
+            {"id": "ASJC_ComputerLab", "next": "ASJC_Canteen", "exit_sign": true},
+            {"id": "ASJC_Canteen", "next": "ASJC_ScienceLab", "exit_sign": true},
+            {"id": "ASJC_ScienceLab", "next": "ASJC_BasketBall", "exit_sign": true},
+            {"id": "ASJC_BasketBall", "next": null, "exit_sign": false}
+        ],
+        "JPJC": [
+            {"id": "JPJC_Campus", "next": "JPJC_Library", "exit_sign": true},
+            {"id": "JPJC_Library", "next": "JPJC_Hallway", "exit_sign": true},
+            {"id": "JPJC_Hallway", "next": "JPJC_AcademicBlock", "exit_sign": true},
+            {"id": "JPJC_AcademicBlock", "next": "JPJC_DramaClub", "exit_sign": true},
+            {"id": "JPJC_DramaClub", "next": "JPJC_Classroom", "exit_sign": true},
+            {"id": "JPJC_Classroom", "next": "JPJC_RunningTrack", "exit_sign": true},
+            {"id": "JPJC_RunningTrack", "next": "JPJC_Basketball", "exit_sign": true},
+            {"id": "JPJC_Basketball", "next": null, "exit_sign": false}
+        ],
+        "MIJC": [
+            {"id": "MIJC_Campus", "next": "MIJC_Hallway", "exit_sign": true},
+            {"id": "MIJC_Hallway", "next": "MIJC_Lobby", "exit_sign": true},
+            {"id": "MIJC_Lobby", "next": "MIJC_Classroom", "exit_sign": true},
+            {"id": "MIJC_Classroom", "next": "MIJC_Canteen", "exit_sign": true},
+            {"id": "MIJC_Canteen", "next": "MIJC_Auditorium", "exit_sign": true},
+            {"id": "MIJC_Auditorium", "next": "MIJC_Tennis", "exit_sign": true},
+            {"id": "MIJC_Tennis", "next": "MIJC_RunningTrack", "exit_sign": true},
+            {"id": "MIJC_RunningTrack", "next": null, "exit_sign": false}
+        ],
+        "NJC": [
+            {"id": "NJC_Campus", "next": "NJC_Hallway", "exit_sign": true},
+            {"id": "NJC_Hallway", "next": "NJC_Classroom", "exit_sign": true},
+            {"id": "NJC_Classroom", "next": "NJC_ScienceLab", "exit_sign": true},
+            {"id": "NJC_ScienceLab", "next": "NJC_Auditorium", "exit_sign": true},
+            {"id": "NJC_Auditorium", "next": "NJC_canteen", "exit_sign": true},
+            {"id": "NJC_canteen", "next": "NJC_MusicRoom", "exit_sign": true},
+            {"id": "NJC_MusicRoom", "next": "NJC_Track", "exit_sign": true},
+            {"id": "NJC_Track", "next": null, "exit_sign": false}
+        ],
+        "RIJC": [
+            {"id": "RIJC_Campus", "next": "RJC_Hallway", "exit_sign": true},
+            {"id": "RIJC_Hallway", "next": "RJC_Lobby", "exit_sign": true},
+            {"id": "RIJC_Lobby", "next": "RJC_Classroom", "exit_sign": true},
+            {"id": "RIJC_Classroom", "next": "RJC_ScienceLab", "exit_sign": true},
+            {"id": "RIJC_ScienceLab", "next": "RJC_Canteen", "exit_sign": true},
+            {"id": "RIJC_Canteen", "next": "RJC_DebateHall", "exit_sign": true},
+            {"id": "RIJC_DebateHall", "next": "RJC_Auditorium", "exit_sign": true},
+            {"id": "RIJC_Auditorium", "next": "RJC_SportsField", "exit_sign": true},
+            {"id": "RIJC_SportsField", "next": null, "exit_sign": false}
+        ]
+    },
+    "exit_sign": {
+        "image": "url('./assets/images/jc/Exit_Sign.jpg')",
+        "width": "5%",
+        "height": "5%",
+        "position": {
+            "x": "90%",
+            "y": "85%"
+        }
+    }
+}
+

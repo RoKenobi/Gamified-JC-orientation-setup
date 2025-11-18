@@ -1,0 +1,26 @@
+{
+    "Male": {
+        "IdleAni": "./assets/images/player/male/Idle.gif",
+        "IdlePng": "./assets/images/player/male/Idle.png",
+        "DownAni": "./assets/images/player/male/walk_Down.gif",
+        "DownPng": "./assets/images/player/male/walk_Down.png",
+        "LeftAni": "./assets/images/player/male/walk_Left.gif",
+        "LeftPng": "./assets/images/player/male/walk_Left.png",
+        "RightAni": "./assets/images/player/male/walk_Right.gif",
+        "RightPng": "./assets/images/player/male/walk_Right/png",
+        "UpAni": "./assets/images/player/male/walk_Up.gif",
+        "UpPng": "./assets/images/player/male/walk_Up.png"
+    },
+    "Female": {
+        "IdleAni": "./assets/images/player/female/Idle.gif",
+        "IdlePng": "./assets/images/player/female/Idle.png",
+        "DownAni": "./assets/images/player/female/walk_Down.gif",
+        "DownPng": "./assets/images/player/female/walk_Down.png",
+        "LeftAni": "./assets/images/player/female/walk_Left.gif",
+        "LeftPng": "./assets/images/player/female/walk_Left.png",
+        "RightAni": "./assets/images/player/female/walk_Right.gif",
+        "RightPng": "./assets/images/player/female/walk_Right/png",
+        "UpAni": "./assets/images/player/female/walk_Up.gif",
+        "UpPng": "./assets/images/player/female/walk_Up.png"
+    }
+}

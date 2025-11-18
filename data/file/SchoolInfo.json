@@ -1,0 +1,72 @@
+{
+  "ASJC": {
+      "FullName" : "Anderson Serangoon Junior College",
+      "YearCreated": "2019",
+      "TypeOfSchool": "GovernmentSchool",
+      "Affiliation": null,
+      "Gifted": "No",
+      "IP": "No",
+      "ScienceCutOffPoint": "10",
+      "ArtCutOffPoint": "11",
+      "Language": ["Chinese", "Malay", "Tamil"],
+      "SubjectOffered": ["Art", "Biology", "Chemistry", "Chinese Language", "Chinese Language & Literature", "Chinese Language Syllabus B", "Computing", "Economics", "Further Mathematics", "General Paper", "General Studies In Chinese", "Geography", "History", "Literature In English", "Malay Language", "Malay Language & Literature", "Mathematics", "NTU Molecular Biology", "NTU Semiconductor Physics & Devices", "Physics", "Project Work", "Smu Game Theory", "Tamil Language", "Tamil Language & Literature"],
+      "CCAOffered": ["Audio Visual Aid", "Badminton", "Basketball", "Chinese Language, Drama & Debating", "Chinese Orchestra", "Choir", "Community Service", "Community Service (First Aid)", "Concert Band", "Debating & Public Speaking", "English Drama", "Frisbee", "Guitar Ensemble", "Harmonica Ensemble", "Hockey", "Indian Language, Drama & Debating", "Modern Dance", "Netball", "Outdoor Adventure", "Photography", "Pop & Jazz", "Rockwall Climbing", "Science Society", "Shooting", "Squash", "Table Tennis", "Taekwondo", "Tennis", "Touch Rugby", "Volleyball", "Visual Arts Club"],
+      "MOEProgramme": ["Engineering & Tech Programme & Scholarship", "Language Elective Programme (Tamil)"]
+  },
+  "JPJC": {
+      "FullName": "Jurong Pioneer Junior College",
+      "YearCreated": "1999",
+      "TypeOfSchool": "GovernmentSchool",
+      "Affiliation": null,
+      "Gifted": "No",
+      "IP": "No",
+      "ScienceCutOffPoint": "14",
+      "ArtCutOffPoint": "15",
+      "Language": ["Chinese", "Malay", "Tamil"],
+      "SubjectOffered": ["Art", "Biology", "Chemistry", "Chinese Language", "Chinese Language & Literature", "Chinese Language Syllabus B", "China Studies In English", "Computing", "Economics", "General Paper", "Geography", "History", "Literature In English", "Malay Language", "Malay Language & Literature", "Malay Language Syllabus B", "Mathematics", "NTU Molecular Biology", "NTU Semiconductor Physics & Devices", "NUS Geopolitics: Geographies Of War & Peace", "NUS-MOE Humanities & Social Science Research (CL & Lit)", "Physics", "Project Work", "Tamil Language", "Tamil Language Syllabus B", "Translation (Chinese)"],
+      "CCAOffered": ["Art & Crafts", "Audio Visual Aid", "Badminton", "Basketball", "Chinese Orchestra", "Choir", "Community Service", "Debating & Public Speaking", "English Drama", "Floorball", "Frisbee", "Guitar Ensemble", "Hockey", "International Chess", "Malay Culture & Language", "Modern Dance", "Netball", "Table Tennis", "Taekwondo", "Tennis", "Touch Rugby", "Volleyball"],
+      "MOEProgramme": ["Engineering & Tech Programme & Scholarship", "Language Elective Programme (Chinese)", "Language Elective Programme (Malay)"]
+  },
+  "MIJC": {
+      "FullName" : "Millennia Institute",
+      "YearCreated": "2004",
+      "TypeOfSchool": "GovernmentSchool",
+      "Affiliation": null,
+      "Gifted": "No",
+      "IP": "No",
+      "ScienceCutOffPoint": 6,
+      "ArtCutOffPoint": 9,
+      "Language": ["Chinese", "Malay", "Tamil"],
+      "SubjectOffered": ["Art", "Biology", "Chemistry", "Chinese Language", "Chinese Language & Literature", "Chinese Language Syllabus B", "Economics", "General Paper", "General Studies In Chinese", "Geography", "History", "Literature In English", "Malay Language", "Malay Language & Literature", "Malay Language Syllabus B", "Physics", "Principles Of Accounting", "Project Work", "Management Of Business", "Tamil Language", "Tamil Language & Literature", "Tamil Language Syllabus B"],
+      "CCAOffered": ["Angklung/Kulintang Ensemble", "Art & Crafts", "Badminton", "Basketball", "Chinese Culture & Language", "Community Service", "Cross Country", "Digital Media", "Entrepreneurship", "Floorball", "Football", "Hockey", "Modern Dance", "Speech & Drama"],
+      "MOEProgramme": ["Engineering & Tech Programme & Scholarship"]
+  },
+  "NJC": {
+      "FullName": "National Junior College",
+      "YearCreated": "1969",
+      "TypeOfSchool": "GovernmentSchool",
+      "Affiliation": null,
+      "Gifted": "No",
+      "IP": "No",
+      "ScienceCutOffPoint": "7",
+      "ArtCutOffPoint": "8",
+      "Language": ["Chinese", "Malay", "Tamil"],
+      "SubjectOffered": ["Advanced Humanities", "Advanced Science", "Art", "Art Elective Programme", "Biology", "Chemistry", "Chinese Language", "Chinese Language & Literature", "Chinese Language Syllabus B", "Computing", "Drama-in-production", "Economics", "English Language & Linguistic", "Further Mathematics", "Geography", "General Arts Programme (Art)", "General Paper", "Government & Society", "Higher Chinese Language", "Higher Malay Language", "Higher Tamil Language", "History", "Integrated Sciences", "Knowledge & Inquiry", "Literature In English", "Malay Language", "Malay Language & Literature", "Malay Language Syllabus B", "Mathematics", "Music", "Music Programme", "NTU Molecular Biology", "NTU Semiconductor Physics & Devices", "NUS-A*STAR-NJC Science Research (Biology)", "NUS-A*STAR-NJC Science Research (Chemistry)", "NUS-A*STAR-NJC Science Research (Mathematics)", "NUS-A*STAR-NJC Science Research (Physics)", "NUS Geopolitics: Geographies Of War & Peace", "NUS-MOE Humanities & Social Science Research (Econs)", "NUS-MOE Humanities & Social Science Research (Lit In EL)", "Physical Education", "Physics", "Project Work", "Self Mastery Plus Programme", "Smu Game Theory", "Tamil Language", "Tamil Language & Literature", "Tamil Language Syllabus B", "Translation (Chinese)"],
+      "CCAOffered": ["Basketball", "Canoeing", "Chinese Dance", "Chinese Orchestra", "Choir", "Concert Band", "Guitar Ensemble", "Guzheng Ensemble", "Indian Dance", "Malay Dance", "Modern Dance", "Shooting", "Softball", "Squash", "String Ensemble", "Student Leadership (Council)", "Track & Field"],
+      "MOEProgramme": ["Art Elective Programme", "Engineering & Tech Programme & Scholarship", "Humanities Programme & Scholarship", "Language Elective Programme (Malay)", "Language Elective Programme (Tamil)"]
+  },
+  "RIJC": {
+      "FullName" : "Raffles Institution",
+      "YearCreated": "1823",
+      "TypeOfSchool": "IndependentSchool",
+      "Affiliation": null,
+      "Gifted": "Yes",
+      "IP": "Yes",
+      "ScienceCutOffPoint": "3",
+      "ArtCutOffPoint": "5",
+      "Language": ["Chinese", "Malay", "Tamil"],
+      "SubjectOffered": ["Art", "Biology", "Chemistry", "Chinese Language", "Chinese Language & Literature", "Chinese Language Syllabus B", "Computing", "Economics", "English Language", "English Language & Linguistic", "Further Mathematics", "General Paper", "Geography", "Higher Chinese Language", "Higher Malay Language", "Higher Tamil Language", "History", "Knowledge & Inquiry", "Literature In English", "Malay Language", "Malay Language & Literature", "Malay Language (Special Programme)", "Malay Language Syllabus B", "Mathematics", "Music", "Physics", "Project Work", "Science", "Tamil Language", "Tamil Language & Literature", "Tamil Language Syllabus B"],
+      "CCAOffered": ["Badminton", "Basketball", "Boys' Brigade", "Choir", "Community Service (Rotary-Sponsored)", "Cricket", "Cross Country", "Debating And Public Speaking", "English Drama", "Environmental Science", "Fencing", "Guitar Ensemble", "Heritage", "International Chess", "Judo", "Military Band", "National Cadet Corps (Land)", "National Police Cadet Corps", "Photography", "Red Cross Youth", "Rugby", "Sailing", "Scouts", "Shooting", "Softball", "Squash", "Table Tennis", "Tennis", "Track And Field", "Water Polo"],
+      "MOEProgramme": ["Engineering & Tech Programme & Scholarship", "Humanities Programme & Scholarship", "Language Elective Programme (English)", "Language Elective Programme (Malay)", "Music Elective Programme", "Regional Studies Programme"]
+  }
+}
